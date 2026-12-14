@@ -920,6 +920,194 @@
     .sync-ok { background: var(--accent-teal-bg); color: #0B5542; border: 1px solid #9BD9C4; }
     .sync-warn { background: var(--accent-amber-bg); color: #7C4D08; border: 1px solid #EBD09B; }
     .sync-err { background: var(--accent-crimson-bg); color: var(--accent-crimson); border: 1px solid #F0B6B1; }
+
+    /* ===== 100-Person Classroom Projector Typography (>= 960px) ===== */
+    @media (min-width: 960px) {
+      body { font-size: 17.5px; line-height: 1.68; }
+      .topbar-inner, .stepper, .scoreboard-inner { max-width: 1400px; }
+      .stage { max-width: 1380px; padding: 28px 24px 72px; }
+      .brand-text h1 { font-size: 17px; }
+      .brand-text span { font-size: 13px; }
+      .step-tab { font-size: 14.5px; padding: 11px 16px; }
+      .step-time { font-size: 12px; }
+      .slide-title { font-size: clamp(28px, 2.7vw, 36px); }
+      .slide-subtitle { font-size: 16.5px; }
+      .card { padding: 24px 26px; }
+      .card-title { font-size: 19px; }
+      .stat-label { font-size: 13.5px; }
+      .stat-num { font-size: 30px; }
+      .stat-note { font-size: 13.5px; }
+      .tag { font-size: 13.5px; padding: 4px 10px; }
+      .clue-stamp { font-size: 13px; padding: 4px 10px; }
+      table.audit-table { font-size: 16px; }
+      table.audit-table th, table.audit-table td { padding: 13px 14px; }
+      .mission-banner p, .discussion-box, .method-card p, .wf-card p { font-size: 15.5px; }
+      .method-card h4, .wf-card h5 { font-size: 16.5px; }
+      .finding-item h4 { font-size: 16.5px; }
+      .diff-box { font-size: 14.5px; }
+      .bar-row { grid-template-columns: 185px 1fr 72px; font-size: 15px; }
+      .q-title { font-size: 17.5px; }
+      .opt-label { font-size: 16px; padding: 12px 15px; }
+    }
+
+    /* ===== 1-Click 100-Person Classroom Extra-Large Mode (body.projector-xl) ===== */
+    body.projector-xl { font-size: 20.5px; line-height: 1.7; }
+    body.projector-xl .slide-title { font-size: clamp(32px, 3.2vw, 42px); }
+    body.projector-xl .slide-subtitle { font-size: 19px; }
+    body.projector-xl .card-title { font-size: 22px; }
+    body.projector-xl table.audit-table { font-size: 18.5px; }
+    body.projector-xl table.audit-table th, body.projector-xl table.audit-table td { padding: 15px 16px; }
+    body.projector-xl .clue-card, body.projector-xl .finding-item, body.projector-xl .discussion-box, body.projector-xl .mission-banner p, body.projector-xl .method-card p { font-size: 18px; }
+    body.projector-xl .diff-box { font-size: 16.5px; grid-template-columns: 1fr; }
+    body.projector-xl .tag { font-size: 15px; }
+    body.projector-xl .stat-num { font-size: 34px; }
+    body.projector-xl .stat-note, body.projector-xl .stat-label { font-size: 15.5px; }
+    body.projector-xl .puzzle-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; }
+
+    /* GM81 Rule Strip */
+    .gm81-strip {
+      background: #102436;
+      color: #EEF4F9;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .gm81-strip div strong { display: block; color: #F6C86E; font-size: 13.5px; margin-bottom: 3px; }
+    .gm81-strip div span { font-size: 13.5px; color: #D4E1EC; }
+    @media (max-width: 900px) { .gm81-strip { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 540px) { .gm81-strip { grid-template-columns: 1fr; } }
+
+    /* Seed Roster Chips */
+    .seed-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 960px) { .seed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .seed-grid { grid-template-columns: 1fr; } }
+    .seed-dept-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .seed-dept-box strong { display: block; color: var(--accent-navy); margin-bottom: 3px; }
+    .seed-names { font-size: 12.5px; color: var(--ink-secondary); }
+    .auditor-sub { display: block; font-size: 12px; color: var(--ink-muted); margin-top: 4px; font-weight: 500; }
+
+    /* Full-Screen QR Code Projection Modal */
+    .qr-modal-box {
+      background: #FFFFFF;
+      border-radius: 18px;
+      max-width: 780px;
+      width: 100%;
+      padding: 28px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .qr-svg-frame {
+      width: min(330px, 72vw);
+      height: min(330px, 72vw);
+      margin: 14px auto;
+      padding: 14px;
+      background: #FFFFFF;
+      border: 3px solid var(--accent-navy);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .qr-svg-frame svg { width: 100%; height: 100%; display: block; }
+    .qr-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      text-align: left;
+    }
+    @media (max-width: 640px) { .qr-steps { grid-template-columns: 1fr; } }
+    .qr-step-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .qr-step-card strong { color: var(--accent-navy); display: block; margin-bottom: 3px; }
+
+    /* ===== Mobile-First Phone Exam UX (<= 640px) ===== */
+    .mobile-back-slides { display: none; }
+    .mobile-quiz-dock { display: none; }
+
+    @media (max-width: 640px) {
+      body { font-size: 15.5px; }
+      .stage { padding: 16px 14px 104px; }
+      .topbar-inner { padding: 10px 14px; }
+      .brand-seal { width: 32px; height: 32px; font-size: 11px; }
+      .brand-text h1 { font-size: 14.5px; }
+      .brand-text span { display: none; }
+      .timer-pill, #projectorToggleBtn, #scoreboardToggle, #qrModalBtn { display: none; }
+
+      /* Clean focus mode when taking the exam on a phone */
+      body.is-exam-slide .stepper-wrap,
+      body.is-exam-slide .slide-footer,
+      body.is-exam-slide #infographicBtn,
+      body.is-exam-slide #adminSettingsBtn { display: none; }
+      body.is-exam-slide .mobile-back-slides { display: inline-flex; }
+      body.is-exam-slide .slide-header { margin-bottom: 14px; padding-bottom: 12px; }
+      body.is-exam-slide .slide-title { font-size: 21px; }
+      body.is-exam-slide .slide-subtitle { font-size: 14px; }
+
+      /* Prevent iOS Safari zoom & ensure comfortable thumb tap targets */
+      .input, .select { font-size: 16px !important; min-height: 48px; padding: 11px 13px; }
+      .btn { min-height: 48px; font-size: 15.5px; padding: 11px 16px; }
+      .btn-sm { min-height: 40px; font-size: 13.5px; padding: 7px 12px; }
+      .exam-full-btn { width: 100%; }
+
+      .card { padding: 16px 15px; border-radius: 12px; }
+      .question-card { padding: 16px 14px; border-radius: 12px; }
+      .q-title { font-size: 16px; line-height: 1.55; flex-direction: column; gap: 6px; }
+      .opt-label {
+        min-height: 54px;
+        padding: 13px 14px;
+        font-size: 15.5px;
+        line-height: 1.55;
+        gap: 12px;
+        border-radius: 10px;
+      }
+      .opt-label input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+
+      .result-hero { flex-direction: column; text-align: center; padding: 18px 14px; gap: 14px; }
+      .result-hero .btn { width: 100%; }
+      #resultHeadline { font-size: 19px !important; }
+      .diff-box { grid-template-columns: 1fr; }
+
+      /* Sticky Bottom Mobile Progress & Submit Bar during active quiz */
+      .mobile-quiz-dock.active {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(8px);
+        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 -4px 18px rgba(16, 36, 54, 0.12);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .dock-prog { flex: 1; min-width: 0; }
+      .dock-prog-text { font-size: 13px; font-weight: 700; color: var(--ink-primary); margin-bottom: 4px; }
+      .dock-bar { height: 7px; background: var(--bg-subtle); border-radius: 999px; overflow: hidden; }
+      .dock-fill { height: 100%; background: var(--accent-teal); width: 0%; transition: width 0.2s ease; }
+    }
   </style>
 </head>
 <body>
@@ -931,7 +1119,7 @@
         <div class="brand-seal">14064</div>
         <div class="brand-text">
           <h1>恒耀工業 × 恒耀國際｜ISO 14064-1 內稽實戰解謎課程</h1>
-          <span>每年 1/14 內部稽核員教育訓練・真實外部查證缺失找碴・分組作業・線上認證考</span>
+          <span>2027/01/14 恒耀工業 701 教育訓練室（09:00–12:00）・2026 年度內部查證訓練與隨堂認證考</span>
         </div>
       </div>
 
@@ -944,9 +1132,12 @@
           <button class="btn-mini" onclick="setTimer(600)">10分</button>
           <button class="btn-mini" id="timerToggleBtn" onclick="toggleTimer()">開始</button>
         </div>
-        <a class="btn-top" href="infographic.html" style="text-decoration:none;background:#0F6E56;border-color:#1E8C70;">📊 三年總結圖表</a>
+        <button class="btn-top" id="projectorToggleBtn" onclick="toggleProjectorXL()" title="專為 100 人大型教室放大字體與間距">🔍 教室大字 A+</button>
+        <button class="btn-top" id="qrModalBtn" onclick="openQrModal()" style="background:#B7791F;border-color:#D69B3E;font-weight:700;">📱 考試 QR Code</button>
+        <a class="btn-top" id="infographicBtn" href="infographic.html" style="text-decoration:none;background:#0F6E56;border-color:#1E8C70;">📊 三年總結圖表</a>
         <button class="btn-top" id="scoreboardToggle" onclick="toggleScoreboard()">小組計分板</button>
-        <button class="btn-top" onclick="openAdminModal()">試算表設定</button>
+        <button class="btn-top" id="adminSettingsBtn" onclick="openAdminModal()">試算表設定</button>
+        <button class="btn-top mobile-back-slides" onclick="goSlide(0)">📖 回簡報</button>
       </div>
     </div>
 
@@ -968,10 +1159,10 @@
           <span class="step-time">35-45m</span>05 關卡四：類別三＆四
         </button>
         <button class="step-tab" data-slide="5" onclick="goSlide(5)">
-          <span class="step-time">45-50m</span>06 分組內稽工作分配
+          <span class="step-time">45-50m</span>06 分組內稽與2027名單
         </button>
         <button class="step-tab" data-slide="6" onclick="goSlide(6)">
-          <span class="step-time">50-60m</span>07 線上認證考試 (10題)
+          <span class="step-time">50-60m</span>07 手機線上考試 (10題)
         </button>
       </div>
     </nav>
@@ -989,36 +1180,56 @@
     <section class="slide active" id="slide-0">
       <div class="slide-header">
         <div>
-          <div class="case-kicker">MODULE 01 // 00–05 MIN・COURSE BRIEFING</div>
+          <div class="case-kicker">MODULE 01 // 2027/01/14 恒耀工業 701 教育訓練室・ESG 永續發展委員會主辦</div>
           <h2 class="slide-title">從「背條文」升級為「抓真兇」：恒耀雙公司真實缺失實戰訓練</h2>
-          <p class="slide-subtitle">取材自 2024–2026 年德國萊因（TÜV Rheinland）外部查證發現報告，透過 4 大解謎找碴關卡，建立內稽人員的鷹眼。</p>
+          <p class="slide-subtitle">依據 GM81 管理程序與 2024–2026 德國萊因（TÜV）真實外部查證發現報告，透過 4 大解謎找碴關卡，練就專業懷疑與客觀取證能力。</p>
         </div>
         <div class="header-meta">
-          <span class="tag tag-boltun">恒耀工業 Report 48303209 001</span>
-          <span class="tag tag-qst">恒耀國際 Report 48286341 001</span>
+          <span class="tag tag-boltun">2026 年度內稽：2027/01/14–02/28</span>
+          <span class="tag tag-qst">合理保證｜實質性門檻 5%</span>
+        </div>
+      </div>
+
+      <!-- GM81 核心程序紀律條（對齊溫室氣體內部查證管理程序簡報） -->
+      <div class="gm81-strip">
+        <div>
+          <strong>① ISO 14064-1 五大原則</strong>
+          <span>相關性・完整性・一致性・透明度・準確性</span>
+        </div>
+        <div>
+          <strong>② 內稽人員資格與獨立性</strong>
+          <span>須受溫盤相關訓練 ≥ 2 小時；不得查證自己單位</span>
+        </div>
+        <div>
+          <strong>③ 現場查證四技巧（5.6）</strong>
+          <span>面談・文件審查・現場觀察・交叉比對（主張≡證據）</span>
+        </div>
+        <div>
+          <strong>④ 矯正時限與保存年限</strong>
+          <span>缺失開立 GM81C 一週內改正；全套紀錄保存 6 年</span>
         </div>
       </div>
 
       <div class="grid-4" style="margin-bottom:18px;">
         <div class="stat-box">
           <div class="stat-label">恒耀工業 2025 查證總排放</div>
-          <div class="stat-num">180,056 <span style="font-size:13px;font-weight:600;color:var(--ink-muted)">tCO₂e</span></div>
-          <div class="stat-note">類別 4 佔 88.3%・類別 2 佔 7.7%・類別 3 佔 3.7%</div>
+          <div class="stat-num">180,056 <span style="font-size:14px;font-weight:600;color:var(--ink-muted)">tCO₂e</span></div>
+          <div class="stat-note">三年降幅 -31.8%｜類別 4 佔 88.3%・類別 2 佔 7.7%</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">恒耀國際 2025 查證總排放</div>
-          <div class="stat-num">56,550 <span style="font-size:13px;font-weight:600;color:var(--ink-muted)">tCO₂e</span></div>
-          <div class="stat-note">基準年重設為 2025（仁德搬遷→新增歸仁廠）</div>
+          <div class="stat-num">56,723 <span style="font-size:14px;font-weight:600;color:var(--ink-muted)">tCO₂e</span></div>
+          <div class="stat-note">三年降幅 -43.8%｜2025 重設基準年（新增歸仁廠）</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">雙公司真實歷史缺失案例</div>
-          <div class="stat-num" style="color:var(--accent-crimson);">16 <span style="font-size:14px;font-weight:700;">處破綻</span></div>
-          <div class="stat-note">拆解為 4 大實戰解謎關卡・現場點擊找碴</div>
+          <div class="stat-num" style="color:var(--accent-crimson);">16 <span style="font-size:15px;font-weight:700;">處破綻</span></div>
+          <div class="stat-note">拆解為 4 大解謎找碴關卡・保持專業懷疑</div>
         </div>
         <div class="stat-box">
-          <div class="stat-label">課後線上認證測驗標準</div>
-          <div class="stat-num" style="color:var(--accent-teal);">≥ 70 <span style="font-size:14px;font-weight:700;">分及格</span></div>
-          <div class="stat-note">10 題實戰單選・可重考・寫入 Google 試算表</div>
+          <div class="stat-label">手機隨堂線上認證測驗</div>
+          <div class="stat-num" style="color:var(--accent-teal);">≥ 70 <span style="font-size:15px;font-weight:700;">分及格</span></div>
+          <div class="stat-note">手機掃碼作答 10 題・可重考・即時留存雲端試算表</div>
         </div>
       </div>
 
@@ -1032,7 +1243,7 @@
             <div class="bar-row">
               <strong>活動數據誤植／遺漏</strong>
               <div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--accent-crimson);"></div></div>
-              <span class="mono" style="text-align:right;font-weight:700;">最高頻</span>
+              <span class="mono" style="text-align:right;font-weight:700;">56% 最高</span>
             </div>
             <div class="bar-row">
               <strong>係數／熱值／GWP選錯</strong>
@@ -1056,15 +1267,15 @@
             </div>
           </div>
           <div class="discussion-box">
-            <strong>核心洞察：為什麼內稽要「找碴」而不是「走過場」？</strong>
-            過去內稽常出現「NC = 0、OFI = 0」，但一週後外部查證員進場卻一口氣開出 6–10 項觀察事項。今天 4 個關卡的每一題，都是恒耀真實被德國萊因抓到的血淚案例！
+            <strong>核心精神：保持「專業懷疑（Professional Skepticism）」</strong>
+            過去內稽常出現「NC = 0、OFI = 0」，但外審進場仍開出 9 項觀察事項（其中數據類佔 56%）。今天 4 個關卡全部取材自恒耀真實案例，目的就是把地雷提前在內部清零！
           </div>
         </div>
 
         <div class="card">
           <h3 class="card-title">
             <span>60 分鐘課程節奏與內稽四心法</span>
-            <span class="tag tag-navy">實質性門檻 5%｜顯著性門檻 3%</span>
+            <span class="tag tag-navy">顯著性門檻 3%｜實質性 5%</span>
           </h3>
           <div class="grid-2" style="gap:10px;margin-bottom:14px;">
             <div class="method-card">
@@ -1084,8 +1295,8 @@
               <p>內稽員<strong>不得查核自己所屬單位</strong>（例如：總務不查公務車、生管不查盤元）。</p>
             </div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:8px;border-top:1px solid var(--border);">
-            <span style="font-size:13px;color:var(--ink-secondary);">遊戲規則：每關小組討論 3–5 分鐘，輪流點選可疑項目，抓對 1 處加 10 分！</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1px solid var(--border);">
+            <a class="btn btn-outline btn-sm" href="infographic.html">📊 先看三年溫盤與缺失總結圖表</a>
             <button class="btn btn-primary" onclick="goSlide(1)">進入解謎關卡一 →</button>
           </div>
         </div>
@@ -1321,40 +1532,40 @@
     <section class="slide" id="slide-5">
       <div class="slide-header">
         <div>
-          <div class="case-kicker">MODULE 06 // 45–50 MIN・AUDIT GROUP ASSIGNMENTS</div>
-          <h2 class="slide-title">年度內部稽核分組工作分配與高風險查核清單</h2>
-          <p class="slide-subtitle">依據恒耀工業（GM81A）與恒耀國際（GHG-P02-A）正式內部查證計畫編組，已自動標註各組必查之歷史缺失地雷！</p>
+          <div class="case-kicker">MODULE 06 // 45–50 MIN・2026 年度內部查證計畫（2027/01/14–02/28）</div>
+          <h2 class="slide-title">年度內部稽核分組工作分配與 2027 最新種子名單</h2>
+          <p class="slide-subtitle">依據恒耀工業（2026 年度 GM81A）與恒耀國際（GHG-P02-A）正式內部查證計畫編組，整合 2027/01/14 最新 16 單位種子人員名單與各組必查地雷！</p>
         </div>
         <div class="header-meta">
-          <span class="tag tag-crimson">絕對紅線：查證員不得查核自己單位</span>
+          <span class="tag tag-crimson">獨立性原則：查證員不得查核自己單位</span>
         </div>
       </div>
 
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
           <div class="subtabs" style="margin-bottom:0;">
-            <button class="subtab active" id="assignTabBoltun" onclick="switchAssignCompany('boltun')">恒耀工業（GM81A・14組）</button>
+            <button class="subtab active" id="assignTabBoltun" onclick="switchAssignCompany('boltun')">恒耀工業（2026 GM81A・14組）</button>
             <button class="subtab" id="assignTabQst" onclick="switchAssignCompany('qst')">恒耀國際（GHG-P02-A・13組）</button>
           </div>
           <div class="filter-bar" style="margin-bottom:0;">
             <select id="assignDeptFilter" class="select" onchange="renderAssignments()" aria-label="篩選部門">
               <option value="">顯示全部參與部門</option>
             </select>
-            <input id="assignSearch" class="input" type="search" placeholder="搜尋項目／單位／地雷關鍵字..." oninput="renderAssignments()" style="width:220px;" />
+            <input id="assignSearch" class="input" type="search" placeholder="搜尋項目／單位／人名／地雷..." oninput="renderAssignments()" style="width:240px;" />
           </div>
         </div>
 
-        <div id="assignMetaNote" style="font-size:13px;color:var(--ink-secondary);margin-bottom:12px;"></div>
+        <div id="assignMetaNote" style="font-size:14px;color:var(--ink-secondary);margin-bottom:12px;font-weight:600;"></div>
 
         <div class="table-wrap">
           <table class="audit-table">
             <thead>
               <tr>
-                <th style="width:52px;">組別</th>
-                <th style="width:130px;">查證方（稽核組）</th>
-                <th style="width:155px;">受查證方（被稽核）</th>
+                <th style="width:60px;">組別</th>
+                <th style="width:175px;">查證方（稽核組）</th>
+                <th style="width:195px;">受查證方（被稽核）</th>
                 <th>查證類別與項目</th>
-                <th style="width:270px;">今日課程對照：本組必查地雷</th>
+                <th style="width:300px;">今日課程對照：本組必查地雷</th>
               </tr>
             </thead>
             <tbody id="assignTableBody"></tbody>
@@ -1362,39 +1573,61 @@
         </div>
       </div>
 
+      <!-- 2027.01.14 全廠 16 單位溫盤種子人員總名冊 -->
+      <div class="card" style="margin-top:16px;">
+        <details>
+          <summary style="cursor:pointer;font-weight:800;font-size:16px;color:var(--accent-navy);">
+            👥 展開檢視：恒耀工業 2027/01/14 溫室氣體盤查種子及內稽人員總名冊（16 單位・33 位）
+          </summary>
+          <div id="seedRosterGrid" class="seed-grid"></div>
+        </details>
+      </div>
+
       <div class="workflow-row">
         <div class="wf-card">
           <div class="wf-num">STEP 01 // 計畫啟動</div>
           <h5>GM81A / GHG-P02-A</h5>
-          <p>確認組織邊界、查證分組與時程；<strong>先確認各單位活動數據與佐證已產出</strong>（避免 2024 程序觀察事項重演）。</p>
+          <p>查證期程 <strong>2027/01/14–02/28</strong>；確認邊界與分組，且須待各單位活動數據與佐證齊備後再執行查證。</p>
         </div>
         <div class="wf-card">
           <div class="wf-num">STEP 02 // 現場與文件查驗</div>
           <h5>GM81B / GHG-P02-B</h5>
-          <p>運用順查、逆查、重算與現場觀察，逐項紀錄符合／不符合／建議事項，並請受查證主管簽章確認。</p>
+          <p>運用<strong>面談、文件審查、現場觀察、交叉比對</strong>收集客觀證據，逐項勾選符合／不符合並簽章確認。</p>
         </div>
         <div class="wf-card">
           <div class="wf-num">STEP 03 // 缺點與限期矯正</div>
           <h5>GM81C / GHG-P02-C</h5>
-          <p>凡發現缺失或待觀察事項即開立矯正單，受查證單位須於<strong>一週內完成矯正</strong>並檢附佐證文件。</p>
+          <p>發現個別或累積錯誤、遺漏即開立矯正單，受查證單位須於<strong>一週內完成矯正</strong>並交推動小組確認簽署。</p>
         </div>
         <div class="wf-card">
-          <div class="wf-num">STEP 04 // 彙總報告與外審</div>
-          <h5>GM81D / GHG-P02-D</h5>
-          <p>推動小組統一修正盤查清冊與報告書，產出內部查證報告，銜接德國萊因（TÜV）第三方合理保證查證。</p>
+          <div class="wf-num">STEP 04 // 報告產出與保存</div>
+          <h5>GM81D / 保存 6 年</h5>
+          <p>產出合理保證等級內稽報告銜接 TÜV 外審；<strong>GM81 及 GM81A–D 全套文件記錄保存 6 年</strong>。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;background:var(--accent-navy);color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+        <div>
+          <strong style="font-size:18px;display:block;color:#F6C86E;">📱 準備進入隨堂認證考（10 題單選・手機掃碼作答）</strong>
+          <span style="font-size:14.5px;color:#D2E0EC;">請點擊右側按鈕在 701 教室大螢幕投出全螢幕 QR Code，讓現場同仁以手機掃碼直接登入作答！</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn" style="background:#F6C86E;color:#0F2537;" onclick="openQrModal()">📱 投影 100 人教室考試 QR Code</button>
+          <button class="btn" style="background:rgba(255,255,255,0.14);color:#FFFFFF;border-color:rgba(255,255,255,0.28);" onclick="goSlide(6)">直接進入考試頁 →</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 6: 線上認證考試 ==================== -->
+    <!-- ==================== SLIDE 6: 手機線上認證考試 ==================== -->
     <section class="slide" id="slide-6">
       <div class="slide-header">
         <div>
-          <div class="case-kicker">MODULE 07 // 50–60 MIN・ONLINE CERTIFICATION EXAM</div>
+          <div class="case-kicker">MODULE 07 // 2027/01/14 隨堂測驗・手機友善版</div>
           <h2 class="slide-title">ISO 14064-1 內稽實戰認證線上測驗（10 題單選）</h2>
-          <p class="slide-subtitle">請登入公司別、部門與員工編號開始測驗；滿分 100 分，<strong>及格門檻 70 分</strong>，未及格或欲精進皆可重考，每次成績將留存至 Google 試算表。</p>
+          <p class="slide-subtitle">請登入公司別、部門與員工編號開始作答；滿分 100 分，<strong>及格門檻 70 分</strong>，未及格或欲挑戰高分皆可重考，成績自動寫入 Google 試算表。</p>
         </div>
         <div class="header-meta">
+          <button class="btn btn-outline btn-sm" id="examQrTriggerInline" onclick="openQrModal()">📱 顯示掃碼 QR Code</button>
           <span id="examSyncBadge" class="sync-pill sync-warn">檢查 Google 試算表連線中...</span>
         </div>
       </div>
@@ -1406,8 +1639,8 @@
             <span>應考學員身分登入</span>
             <span class="tag tag-teal">及格門檻 70 分・允許重考</span>
           </h3>
-          <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
-            成績將依您的「部門」與「員工編號」自動登錄至《ISO14064-1 內稽教育訓練線上測驗成績留存表》，並納入部門及格率彙整。
+          <p style="margin:0;font-size:14.5px;color:var(--ink-secondary);">
+            成績將依您的「部門」與「員工編號」自動登錄至《ISO14064-1 內稽教育訓練線上測驗成績留存表》，並即時統計各部門及格率。
           </p>
 
           <form id="examLoginForm" onsubmit="startExam(event)">
@@ -1449,19 +1682,19 @@
               </div>
               <div class="field">
                 <label for="loginEmpId">員工編號 <span class="req">*</span></label>
-                <input id="loginEmpId" class="input mono" type="text" required placeholder="例如：B3111 或 10248" maxlength="24" oninput="previewEmpHistory()" />
+                <input id="loginEmpId" class="input mono" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" required placeholder="例如：B3111 或 10248" maxlength="24" oninput="previewEmpHistory()" />
               </div>
               <div class="field">
                 <label for="loginName">姓名（建議填寫）</label>
-                <input id="loginName" class="input" type="text" placeholder="例如：王小明" maxlength="24" />
+                <input id="loginName" class="input" type="text" autocomplete="name" placeholder="例如：王小明" maxlength="24" />
               </div>
             </div>
 
-            <div id="empHistoryHint" style="display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--accent-blue-bg);border:1px solid #C2DAF0;font-size:13px;color:var(--accent-navy);"></div>
+            <div id="empHistoryHint" style="display:none;margin-top:12px;padding:11px 13px;border-radius:8px;background:var(--accent-blue-bg);border:1px solid #C2DAF0;font-size:14px;color:var(--accent-navy);"></div>
 
-            <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-              <span style="font-size:12.5px;color:var(--ink-muted);">共 10 題單選題，每題 10 分，選項順序自動隨機排列。</span>
-              <button type="submit" class="btn btn-teal">開始作答（10 題）→</button>
+            <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <span style="font-size:13.5px;color:var(--ink-muted);">共 10 題單選題，每題 10 分，選項順序自動隨機排列。</span>
+              <button type="submit" class="btn btn-teal exam-full-btn" style="padding:12px 24px;">開始作答（10 題）→</button>
             </div>
           </form>
         </div>
@@ -1470,11 +1703,11 @@
       <!-- STEP B: Quiz Questions -->
       <div id="examQuizView" style="display:none;">
         <div class="card" style="margin-bottom:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-          <div style="font-size:14px;">
+          <div style="font-size:15px;">
             <strong id="activeUserLabel"></strong>
             <span class="tag tag-navy" id="activeAttemptBadge" style="margin-left:8px;">第 1 次作答</span>
           </div>
-          <div style="display:flex;align-items:center;gap:14px;font-size:13.5px;">
+          <div style="display:flex;align-items:center;gap:14px;font-size:14px;flex-wrap:wrap;">
             <span>作答進度：<strong class="mono" id="answeredProgress">0 / 10</strong></span>
             <span>耗時：<strong class="mono" id="examElapsed">00:00</strong></span>
             <button type="button" class="btn btn-outline btn-sm" onclick="backToLogin()">切換帳號</button>
@@ -1484,8 +1717,8 @@
         <form id="quizForm" onsubmit="submitExam(event)">
           <div id="quizQuestionsContainer"></div>
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;">
-            <span id="quizValidationMsg" style="color:var(--accent-crimson);font-weight:700;font-size:14px;"></span>
-            <button type="submit" id="submitExamBtn" class="btn btn-primary" style="padding:12px 26px;font-size:15px;">交卷並上傳成績至 Google 試算表</button>
+            <span id="quizValidationMsg" style="color:var(--accent-crimson);font-weight:700;font-size:15px;"></span>
+            <button type="submit" id="submitExamBtn" class="btn btn-primary exam-full-btn" style="padding:13px 28px;font-size:16px;">✅ 交卷並上傳成績至 Google 試算表</button>
           </div>
         </form>
       </div>
@@ -1495,17 +1728,17 @@
         <div id="resultHero" class="result-hero">
           <div id="scoreRingWrap" style="flex-shrink:0;"></div>
           <div style="flex:1;min-width:240px;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;justify-content:inherit;">
               <span id="resultPassTag" class="tag"></span>
               <span id="resultAttemptTag" class="tag tag-navy"></span>
               <span id="resultSyncStatus" class="sync-pill"></span>
             </div>
-            <h3 id="resultHeadline" style="margin:0 0 6px;font-size:22px;"></h3>
-            <p id="resultSubtext" style="margin:0 0 12px;font-size:14px;color:var(--ink-secondary);"></p>
+            <h3 id="resultHeadline" style="margin:0 0 8px;font-size:22px;"></h3>
+            <p id="resultSubtext" style="margin:0 0 14px;font-size:15px;color:var(--ink-secondary);"></p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn btn-teal" onclick="retakeExam()">🔄 立即重考（保留部門/工號，重新洗牌）</button>
-              <button class="btn btn-outline" id="retrySyncBtn" style="display:none;" onclick="retryLastSync()">☁️ 重新同步至 Google 試算表</button>
-              <button class="btn btn-outline" onclick="backToLogin()">切換其他學員登入</button>
+              <button class="btn btn-teal exam-full-btn" onclick="retakeExam()">🔄 立即重考（保留部門/工號，重新洗牌）</button>
+              <button class="btn btn-outline exam-full-btn" id="retrySyncBtn" style="display:none;" onclick="retryLastSync()">☁️ 重新同步至 Google 試算表</button>
+              <button class="btn btn-outline exam-full-btn" onclick="backToLogin()">切換其他學員登入</button>
             </div>
           </div>
         </div>
@@ -1523,12 +1756,49 @@
     <!-- ===== FOOTER NAV ===== -->
     <div class="slide-footer">
       <button class="btn btn-outline" id="prevSlideBtn" onclick="stepSlide(-1)">← 上一單元</button>
-      <div style="font-size:12.5px;color:var(--ink-muted);text-align:center;">
-        恒耀工業 × 恒耀國際｜ISO 14064-1:2018 內部查證教育訓練・支援鍵盤 <code class="mono">←</code> <code class="mono">→</code> 切換單元
+      <div style="font-size:13.5px;color:var(--ink-muted);text-align:center;">
+        2027/01/14 恒耀工業 701 教育訓練室｜ISO 14064-1:2018 內部查證教育訓練・支援鍵盤 <code class="mono">←</code> <code class="mono">→</code> 切換單元
       </div>
       <button class="btn btn-primary" id="nextSlideBtn" onclick="stepSlide(1)">下一單元 →</button>
     </div>
   </main>
+
+  <!-- ===== STICKY MOBILE QUIZ BOTTOM DOCK ===== -->
+  <div class="mobile-quiz-dock" id="mobileQuizDock" aria-live="polite">
+    <div class="dock-prog">
+      <div class="dock-prog-text" id="dockProgText">已完成 0 / 10 題</div>
+      <div class="dock-bar"><div class="dock-fill" id="dockProgFill"></div></div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="dockActionBtn" onclick="handleMobileDockAction()" style="min-height:44px;padding:8px 14px;white-space:nowrap;">跳至未答題</button>
+  </div>
+
+  <!-- ===== FULL-SCREEN QR CODE PROJECTION MODAL (100-PERSON CLASSROOM) ===== -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" onclick="if(event.target===this) closeQrModal()">
+    <div class="qr-modal-box">
+      <button class="btn btn-outline btn-sm" onclick="closeQrModal()" style="position:absolute;right:18px;top:18px;">✕ 關閉</button>
+      <div class="case-kicker" style="margin-bottom:4px;">2027/01/14 恒耀工業 701 教育訓練室・隨堂線上認證測驗</div>
+      <h2 id="qrModalTitle" style="margin:0 0 6px;font-size:clamp(22px,2.5vw,30px);color:var(--accent-navy);">📱 請以手機掃描 QR Code 開始作答</h2>
+      <p style="margin:0;font-size:16px;color:var(--ink-secondary);">10 題實戰選擇題｜滿分 100 分｜<strong style="color:var(--accent-teal);">70 分及格，可不限次數重考</strong></p>
+      <div class="qr-svg-frame" id="qrSvgContainer"></div>
+      <div class="mono" style="font-size:14.5px;font-weight:700;color:var(--accent-blue);background:var(--accent-blue-bg);display:inline-block;padding:6px 14px;border-radius:8px;word-break:break-all;">
+        https://sls95125-sls.github.io/hengyao-iso14064-audit-training/#exam
+      </div>
+      <div class="qr-steps">
+        <div class="qr-step-card">
+          <strong>步驟 1｜手機掃碼</strong>
+          開啟相機掃描上方 QR Code，直接進入手機專屬考試介面。
+        </div>
+        <div class="qr-step-card">
+          <strong>步驟 2｜登入工號</strong>
+          選擇公司別、部門，輸入<strong>員工編號</strong>與姓名後開始作答。
+        </div>
+        <div class="qr-step-card">
+          <strong>步驟 3｜即時留存</strong>
+          交卷自動寫入 Google 試算表；未達 70 分請看解析後立即重考。
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== ADMIN / GOOGLE SHEETS CONFIG MODAL ===== -->
   <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
@@ -2011,7 +2281,7 @@ const PUZZLES = {
  * ============================================================================ */
 const ASSIGNMENTS = {
   boltun: {
-    meta: '表單編號：GM81A｜恒耀工業股份有限公司年度內部查證計畫（小組長：蔡炎興／謝穆鵲・共 14 組交叉查核）',
+    meta: '表單編號：GM81A Rev.0｜恒耀工業股份有限公司 2026 年度內部查證計畫（查證期程：2027/01/14–2027/02/28｜小組長：蔡炎興／謝穆鵲・共 14 組交叉查核）',
     rows: [
       { id: 'B01', auditor: '後處理部', auditee: '總務部', items: '類別一、四 公務車汽油、柴油', risk: '公務車須用「氧化觸媒」係數；熱值須採環境部公告！' },
       { id: 'B02', auditor: '製一部', auditee: '總務部', items: '類別一 滅火器', risk: '確認 CO₂ 滅火器填充／換藥紀錄與重量換算。' },
@@ -2207,9 +2477,72 @@ function loadJson(key, fallback) {
   } catch { return fallback; }
 }
 
+const EXAM_QR_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="掃碼前往線上認證考試"><rect width="41" height="41" fill="#FFFFFF"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM11,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM32,2h1v1h-1zM33,2h1v1h-1zM34,2h1v1h-1zM35,2h1v1h-1zM36,2h1v1h-1zM37,2h1v1h-1zM38,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM11,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM21,3h1v1h-1zM27,3h1v1h-1zM30,3h1v1h-1zM32,3h1v1h-1zM38,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM15,4h1v1h-1zM20,4h1v1h-1zM21,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM32,4h1v1h-1zM34,4h1v1h-1zM35,4h1v1h-1zM36,4h1v1h-1zM38,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM12,5h1v1h-1zM14,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM29,5h1v1h-1zM32,5h1v1h-1zM34,5h1v1h-1zM35,5h1v1h-1zM36,5h1v1h-1zM38,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM20,6h1v1h-1zM21,6h1v1h-1zM24,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM32,6h1v1h-1zM34,6h1v1h-1zM35,6h1v1h-1zM36,6h1v1h-1zM38,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM14,7h1v1h-1zM22,7h1v1h-1zM25,7h1v1h-1zM26,7h1v1h-1zM27,7h1v1h-1zM28,7h1v1h-1zM30,7h1v1h-1zM32,7h1v1h-1zM38,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM26,8h1v1h-1zM28,8h1v1h-1zM30,8h1v1h-1zM32,8h1v1h-1zM33,8h1v1h-1zM34,8h1v1h-1zM35,8h1v1h-1zM36,8h1v1h-1zM37,8h1v1h-1zM38,8h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM21,9h1v1h-1zM24,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM29,9h1v1h-1zM2,10h1v1h-1zM5,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM21,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM26,10h1v1h-1zM28,10h1v1h-1zM29,10h1v1h-1zM30,10h1v1h-1zM31,10h1v1h-1zM34,10h1v1h-1zM36,10h1v1h-1zM37,10h1v1h-1zM38,10h1v1h-1zM3,11h1v1h-1zM6,11h1v1h-1zM9,11h1v1h-1zM11,11h1v1h-1zM12,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM18,11h1v1h-1zM20,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM33,11h1v1h-1zM34,11h1v1h-1zM36,11h1v1h-1zM37,11h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM7,12h1v1h-1zM8,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM15,12h1v1h-1zM17,12h1v1h-1zM18,12h1v1h-1zM21,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM29,12h1v1h-1zM30,12h1v1h-1zM31,12h1v1h-1zM32,12h1v1h-1zM34,12h1v1h-1zM35,12h1v1h-1zM38,12h1v1h-1zM2,13h1v1h-1zM4,13h1v1h-1zM6,13h1v1h-1zM9,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM21,13h1v1h-1zM22,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM28,13h1v1h-1zM30,13h1v1h-1zM33,13h1v1h-1zM36,13h1v1h-1zM37,13h1v1h-1zM38,13h1v1h-1zM2,14h1v1h-1zM4,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM22,14h1v1h-1zM29,14h1v1h-1zM32,14h1v1h-1zM38,14h1v1h-1zM2,15h1v1h-1zM6,15h1v1h-1zM7,15h1v1h-1zM10,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM18,15h1v1h-1zM23,15h1v1h-1zM25,15h1v1h-1zM29,15h1v1h-1zM34,15h1v1h-1zM35,15h1v1h-1zM37,15h1v1h-1zM3,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM11,16h1v1h-1zM15,16h1v1h-1zM17,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM27,16h1v1h-1zM29,16h1v1h-1zM34,16h1v1h-1zM35,16h1v1h-1zM36,16h1v1h-1zM38,16h1v1h-1zM3,17h1v1h-1zM5,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM26,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM32,17h1v1h-1zM33,17h1v1h-1zM35,17h1v1h-1zM36,17h1v1h-1zM38,17h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM14,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM32,18h1v1h-1zM36,18h1v1h-1zM38,18h1v1h-1zM3,19h1v1h-1zM7,19h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM15,19h1v1h-1zM24,19h1v1h-1zM29,19h1v1h-1zM33,19h1v1h-1zM35,19h1v1h-1zM36,19h1v1h-1zM4,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM11,20h1v1h-1zM15,20h1v1h-1zM18,20h1v1h-1zM19,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM30,20h1v1h-1zM34,20h1v1h-1zM35,20h1v1h-1zM38,20h1v1h-1zM2,21h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM6,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM27,21h1v1h-1zM29,21h1v1h-1zM32,21h1v1h-1zM34,21h1v1h-1zM38,21h1v1h-1zM3,22h1v1h-1zM6,22h1v1h-1zM7,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM15,22h1v1h-1zM19,22h1v1h-1zM21,22h1v1h-1zM24,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM29,22h1v1h-1zM31,22h1v1h-1zM32,22h1v1h-1zM33,22h1v1h-1zM34,22h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM10,23h1v1h-1zM11,23h1v1h-1zM12,23h1v1h-1zM13,23h1v1h-1zM16,23h1v1h-1zM17,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM27,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM30,23h1v1h-1zM31,23h1v1h-1zM34,23h1v1h-1zM36,23h1v1h-1zM37,23h1v1h-1zM2,24h1v1h-1zM4,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM11,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM23,24h1v1h-1zM25,24h1v1h-1zM27,24h1v1h-1zM29,24h1v1h-1zM30,24h1v1h-1zM32,24h1v1h-1zM33,24h1v1h-1zM35,24h1v1h-1zM37,24h1v1h-1zM38,24h1v1h-1zM5,25h1v1h-1zM12,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM31,25h1v1h-1zM32,25h1v1h-1zM33,25h1v1h-1zM34,25h1v1h-1zM35,25h1v1h-1zM36,25h1v1h-1zM38,25h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM19,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM29,26h1v1h-1zM31,26h1v1h-1zM32,26h1v1h-1zM37,26h1v1h-1zM38,26h1v1h-1zM2,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM9,27h1v1h-1zM13,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM23,27h1v1h-1zM24,27h1v1h-1zM25,27h1v1h-1zM28,27h1v1h-1zM29,27h1v1h-1zM30,27h1v1h-1zM34,27h1v1h-1zM35,27h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM7,28h1v1h-1zM8,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM14,28h1v1h-1zM17,28h1v1h-1zM20,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM30,28h1v1h-1zM32,28h1v1h-1zM35,28h1v1h-1zM36,28h1v1h-1zM37,28h1v1h-1zM38,28h1v1h-1zM2,29h1v1h-1zM4,29h1v1h-1zM5,29h1v1h-1zM7,29h1v1h-1zM13,29h1v1h-1zM14,29h1v1h-1zM16,29h1v1h-1zM18,29h1v1h-1zM21,29h1v1h-1zM24,29h1v1h-1zM25,29h1v1h-1zM26,29h1v1h-1zM28,29h1v1h-1zM31,29h1v1h-1zM34,29h1v1h-1zM36,29h1v1h-1zM38,29h1v1h-1zM2,30h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM8,30h1v1h-1zM9,30h1v1h-1zM11,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM16,30h1v1h-1zM17,30h1v1h-1zM21,30h1v1h-1zM22,30h1v1h-1zM24,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM29,30h1v1h-1zM30,30h1v1h-1zM31,30h1v1h-1zM32,30h1v1h-1zM33,30h1v1h-1zM34,30h1v1h-1zM35,30h1v1h-1zM36,30h1v1h-1zM38,30h1v1h-1zM10,31h1v1h-1zM11,31h1v1h-1zM12,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM15,31h1v1h-1zM17,31h1v1h-1zM19,31h1v1h-1zM20,31h1v1h-1zM21,31h1v1h-1zM23,31h1v1h-1zM24,31h1v1h-1zM28,31h1v1h-1zM29,31h1v1h-1zM30,31h1v1h-1zM34,31h1v1h-1zM36,31h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM7,32h1v1h-1zM8,32h1v1h-1zM10,32h1v1h-1zM11,32h1v1h-1zM14,32h1v1h-1zM17,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM21,32h1v1h-1zM25,32h1v1h-1zM26,32h1v1h-1zM30,32h1v1h-1zM32,32h1v1h-1zM34,32h1v1h-1zM37,32h1v1h-1zM38,32h1v1h-1zM2,33h1v1h-1zM8,33h1v1h-1zM10,33h1v1h-1zM12,33h1v1h-1zM15,33h1v1h-1zM16,33h1v1h-1zM18,33h1v1h-1zM23,33h1v1h-1zM25,33h1v1h-1zM27,33h1v1h-1zM30,33h1v1h-1zM34,33h1v1h-1zM37,33h1v1h-1zM2,34h1v1h-1zM4,34h1v1h-1zM5,34h1v1h-1zM6,34h1v1h-1zM8,34h1v1h-1zM10,34h1v1h-1zM12,34h1v1h-1zM13,34h1v1h-1zM14,34h1v1h-1zM18,34h1v1h-1zM20,34h1v1h-1zM22,34h1v1h-1zM23,34h1v1h-1zM25,34h1v1h-1zM26,34h1v1h-1zM29,34h1v1h-1zM30,34h1v1h-1zM31,34h1v1h-1zM32,34h1v1h-1zM33,34h1v1h-1zM34,34h1v1h-1zM37,34h1v1h-1zM2,35h1v1h-1zM4,35h1v1h-1zM5,35h1v1h-1zM6,35h1v1h-1zM8,35h1v1h-1zM10,35h1v1h-1zM11,35h1v1h-1zM15,35h1v1h-1zM16,35h1v1h-1zM19,35h1v1h-1zM22,35h1v1h-1zM23,35h1v1h-1zM24,35h1v1h-1zM25,35h1v1h-1zM26,35h1v1h-1zM28,35h1v1h-1zM29,35h1v1h-1zM30,35h1v1h-1zM32,35h1v1h-1zM35,35h1v1h-1zM38,35h1v1h-1zM2,36h1v1h-1zM4,36h1v1h-1zM5,36h1v1h-1zM6,36h1v1h-1zM8,36h1v1h-1zM11,36h1v1h-1zM12,36h1v1h-1zM13,36h1v1h-1zM23,36h1v1h-1zM25,36h1v1h-1zM27,36h1v1h-1zM28,36h1v1h-1zM29,36h1v1h-1zM30,36h1v1h-1zM34,36h1v1h-1zM38,36h1v1h-1zM2,37h1v1h-1zM8,37h1v1h-1zM12,37h1v1h-1zM14,37h1v1h-1zM15,37h1v1h-1zM17,37h1v1h-1zM19,37h1v1h-1zM28,37h1v1h-1zM29,37h1v1h-1zM34,37h1v1h-1zM35,37h1v1h-1zM36,37h1v1h-1zM37,37h1v1h-1zM38,37h1v1h-1zM2,38h1v1h-1zM3,38h1v1h-1zM4,38h1v1h-1zM5,38h1v1h-1zM6,38h1v1h-1zM7,38h1v1h-1zM8,38h1v1h-1zM10,38h1v1h-1zM11,38h1v1h-1zM12,38h1v1h-1zM13,38h1v1h-1zM14,38h1v1h-1zM18,38h1v1h-1zM20,38h1v1h-1zM21,38h1v1h-1zM22,38h1v1h-1zM26,38h1v1h-1zM28,38h1v1h-1zM30,38h1v1h-1zM32,38h1v1h-1zM33,38h1v1h-1zM35,38h1v1h-1zM38,38h1v1h-1z" fill="#0F2537"/></svg>';
+const STORAGE_KEY_XL = 'boltun_iso14064_projector_xl';
+
+const SEED_ROSTER_2027 = [
+  { dept: '人力資源部', short: ['人資部', '人力資源部'], names: ['黃暐珺', '張郁靖'] },
+  { dept: '財會部', short: ['財會部'], names: ['高美麗'] },
+  { dept: '總務部', short: ['總務部'], names: ['劉佳鴻', '黃琮淳', '楊崴智', '陳楷恩'] },
+  { dept: '資訊部', short: ['資訊部'], names: ['方俊偉'] },
+  { dept: '品保部', short: ['品保部'], names: ['黃俊凱', '蘇鈺婷', '吳泓儒', '洪敏娟'] },
+  { dept: '資材部', short: ['資材部'], names: ['劉庭瑜'] },
+  { dept: '業務一部', short: ['業一部', '業務一部'], names: ['陳敏琪', '游耀嬋'] },
+  { dept: '業務二部', short: ['業二部', '業務二部'], names: ['梁靜華'] },
+  { dept: '工程部', short: ['工程部'], names: ['陳建邦'] },
+  { dept: '生產技術部', short: ['生技部', '生產技術部'], names: ['歐閔瑄', '郭昱麟'] },
+  { dept: '生管部', short: ['生管部'], names: ['黃忠裕', '卓原彬', '黃政葳', '鄭淑姿', '楊清景'] },
+  { dept: '製造一部', short: ['製一部', '製造一部'], names: ['吳河欽', '黃丞萱'] },
+  { dept: '製造二部', short: ['製二部', '製造二部'], names: ['吳冠輝', '黃紹凱', '李晴鴻'] },
+  { dept: '後處理部', short: ['後處理部'], names: ['陳俊樑', '周姿妤'] },
+  { dept: '造機部', short: ['造機部'], names: ['陳瀅如'] },
+  { dept: '表面處理部', short: ['表面處理部'], names: ['陳沅佑', '黃駿偉'] }
+];
+
+function getSeedNamesForDept(deptStr) {
+  const parts = deptStr.split('／').map(s => s.trim());
+  const out = [];
+  parts.forEach(p => {
+    const found = SEED_ROSTER_2027.find(r => r.short.includes(p));
+    if (found) out.push(found.names.join('、'));
+  });
+  return out.join(' ／ ');
+}
+
+function renderSeedRosterGrid() {
+  const el = document.getElementById('seedRosterGrid');
+  if (!el) return;
+  el.innerHTML = SEED_ROSTER_2027.map((r, i) => `
+    <div class="seed-dept-box">
+      <strong>${String(i + 1).padStart(2, '0')}. ${r.dept}</strong>
+      <div class="seed-names">${r.names.join('、')}</div>
+    </div>
+  `).join('');
+}
+
+function toggleProjectorXL() {
+  const on = document.body.classList.toggle('projector-xl');
+  localStorage.setItem(STORAGE_KEY_XL, on ? '1' : '0');
+  const btn = document.getElementById('projectorToggleBtn');
+  if (btn) {
+    btn.classList.toggle('active', on);
+    btn.textContent = on ? '🔍 教室大字：已開啟' : '🔍 教室大字 A+';
+  }
+}
+
+function openQrModal() {
+  document.getElementById('qrSvgContainer').innerHTML = EXAM_QR_SVG;
+  document.getElementById('qrModal').classList.add('open');
+}
+
+function closeQrModal() {
+  document.getElementById('qrModal').classList.remove('open');
+}
+
 function goSlide(idx) {
   if (idx < 0 || idx >= totalSlides) return;
   currentSlide = idx;
+  document.body.classList.toggle('is-exam-slide', idx === 6);
   document.querySelectorAll('.slide').forEach((el, i) => el.classList.toggle('active', i === idx));
   document.querySelectorAll('.step-tab').forEach((el, i) => el.classList.toggle('active', i === idx));
   document.getElementById('prevSlideBtn').disabled = (idx === 0);
@@ -2222,6 +2555,7 @@ function goSlide(idx) {
     nextBtn.textContent = '下一單元 →';
     nextBtn.onclick = () => stepSlide(1);
   }
+  updateMobileQuizDock();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -2232,6 +2566,10 @@ function stepSlide(delta) {
 document.addEventListener('keydown', (e) => {
   const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
   if (['input', 'textarea', 'select'].includes(tag)) return;
+  if (document.getElementById('qrModal').classList.contains('open')) {
+    if (e.key === 'Escape') closeQrModal();
+    return;
+  }
   if (document.getElementById('adminModal').classList.contains('open')) {
     if (e.key === 'Escape') closeAdminModal();
     return;
@@ -2452,8 +2790,10 @@ function renderAssignments() {
   const kw = document.getElementById('assignSearch').value.trim().toLowerCase();
 
   const filtered = data.rows.filter(r => {
+    const auditorNames = assignCompany === 'boltun' ? getSeedNamesForDept(r.auditor) : '';
+    const auditeeNames = assignCompany === 'boltun' ? getSeedNamesForDept(r.auditee) : '';
     const matchDept = !dept || r.auditor.includes(dept) || r.auditee.includes(dept);
-    const matchKw = !kw || `${r.id} ${r.auditor} ${r.auditee} ${r.items} ${r.risk}`.toLowerCase().includes(kw);
+    const matchKw = !kw || `${r.id} ${r.auditor} ${r.auditee} ${auditorNames} ${auditeeNames} ${r.items} ${r.risk}`.toLowerCase().includes(kw);
     return matchDept && matchKw;
   });
 
@@ -2463,15 +2803,19 @@ function renderAssignments() {
     return;
   }
 
-  tbody.innerHTML = filtered.map(r => `
-    <tr>
-      <td class="mono" style="font-weight:700;color:var(--accent-navy);">${r.id}</td>
-      <td><span class="tag tag-navy">${r.auditor}</span></td>
-      <td><strong>${r.auditee}</strong></td>
-      <td>${r.items}</td>
-      <td style="font-size:12.5px;color:#7D1D16;background:#FFF9F8;">${r.risk}</td>
-    </tr>
-  `).join('');
+  tbody.innerHTML = filtered.map(r => {
+    const auditorNames = assignCompany === 'boltun' ? getSeedNamesForDept(r.auditor) : '';
+    const auditeeNames = assignCompany === 'boltun' ? getSeedNamesForDept(r.auditee) : '';
+    return `
+      <tr>
+        <td class="mono" style="font-weight:700;color:var(--accent-navy);">${r.id}</td>
+        <td><span class="tag tag-navy">${r.auditor}</span>${auditorNames ? `<span class="auditor-sub">${auditorNames}</span>` : ''}</td>
+        <td><strong>${r.auditee}</strong>${auditeeNames ? `<span class="auditor-sub">${auditeeNames}</span>` : ''}</td>
+        <td>${r.items}</td>
+        <td style="color:#7D1D16;background:#FFF9F8;">${r.risk}</td>
+      </tr>
+    `;
+  }).join('');
 }
 
 /* ============================================================================
@@ -2626,7 +2970,43 @@ function launchQuizAttempt() {
     document.getElementById('examElapsed').textContent = formatMMSS(elapsed);
   }, 1000);
 
+  updateMobileQuizDock();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateMobileQuizDock() {
+  const dock = document.getElementById('mobileQuizDock');
+  if (!dock) return;
+  const isQuizVisible = currentSlide === 6 && document.getElementById('examQuizView').style.display !== 'none';
+  dock.classList.toggle('active', isQuizVisible);
+  if (!isQuizVisible || !shuffledQuestions.length) return;
+
+  const answered = shuffledQuestions.filter(q => document.querySelector(`input[name="q_${q.id}"]:checked`)).length;
+  const total = shuffledQuestions.length;
+  document.getElementById('dockProgText').textContent = `已完成 ${answered} / ${total} 題`;
+  document.getElementById('dockProgFill').style.width = `${Math.round((answered / total) * 100)}%`;
+
+  const btn = document.getElementById('dockActionBtn');
+  if (answered === total) {
+    btn.className = 'btn btn-teal btn-sm';
+    btn.textContent = '✅ 立即交卷上傳';
+  } else {
+    const firstMissingIdx = shuffledQuestions.findIndex(q => !document.querySelector(`input[name="q_${q.id}"]:checked`));
+    btn.className = 'btn btn-primary btn-sm';
+    btn.textContent = `跳至第 ${firstMissingIdx + 1} 題`;
+  }
+}
+
+function handleMobileDockAction() {
+  const firstMissing = shuffledQuestions.find(q => !document.querySelector(`input[name="q_${q.id}"]:checked`));
+  if (firstMissing) {
+    const card = document.getElementById(`qcard-${firstMissing.id}`);
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('unanswered-alert');
+    setTimeout(() => card.classList.remove('unanswered-alert'), 1500);
+  } else {
+    document.getElementById('quizForm').requestSubmit();
+  }
 }
 
 function onSelectOption(qid, oi) {
@@ -2635,6 +3015,7 @@ function onSelectOption(qid, oi) {
   card.querySelectorAll('.opt-label').forEach((lbl, idx) => lbl.classList.toggle('selected', idx === oi));
   const answered = shuffledQuestions.filter(q => document.querySelector(`input[name="q_${q.id}"]:checked`)).length;
   document.getElementById('answeredProgress').textContent = `${answered} / ${shuffledQuestions.length}`;
+  updateMobileQuizDock();
 }
 
 async function submitExam(e) {
@@ -2682,7 +3063,7 @@ async function submitExam(e) {
     totalQuestions: shuffledQuestions.length,
     wrongQuestions: wrongList,
     durationSec,
-    sessionLabel: `${new Date().getFullYear()}年 1/14 ISO14064-1 內稽教育訓練`,
+    sessionLabel: '2027/01/14 恒耀溫盤內稽教育訓練(701教室)',
     synced: false
   };
 
@@ -2764,6 +3145,7 @@ async function retryLastSync() {
 function renderExamResult(payload, answers) {
   document.getElementById('examQuizView').style.display = 'none';
   document.getElementById('examResultView').style.display = 'block';
+  updateMobileQuizDock();
 
   const passed = payload.score >= PASS_THRESHOLD;
   const hero = document.getElementById('resultHero');
@@ -2831,6 +3213,7 @@ function backToLogin() {
   document.getElementById('examQuizView').style.display = 'none';
   document.getElementById('examResultView').style.display = 'none';
   document.getElementById('examLoginView').style.display = 'block';
+  updateMobileQuizDock();
   previewEmpHistory();
 }
 
@@ -3037,6 +3420,8 @@ function clearLocalRecords() {
   renderTimer();
   renderScoreboard();
   ['p1', 'p2', 'p3', 'p4'].forEach(renderPuzzle);
+  if (localStorage.getItem(STORAGE_KEY_XL) === '1') toggleProjectorXL();
+  renderSeedRosterGrid();
   populateDeptFilter();
   renderAssignments();
   updateSyncHeaderBadge();

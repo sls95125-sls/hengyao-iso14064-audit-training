@@ -397,6 +397,46 @@
       margin-top: 16px;
     }
 
+    /* 100-Person Classroom Large-Screen Typography (>= 960px) */
+    @media (min-width: 960px) {
+      body { font-size: 17px; line-height: 1.65; }
+      .top-bar-inner, .poster { max-width: 1380px; }
+      .masthead h1 { font-size: clamp(28px, 3vw, 38px); }
+      .masthead p { font-size: 16px; }
+      .kpi-label { font-size: 13.5px; }
+      .kpi-val { font-size: 32px; }
+      .kpi-sub { font-size: 13.5px; }
+      .sec-head h2 { font-size: 23px; }
+      .sec-desc { font-size: 15px; }
+      .chart-title { font-size: 16.5px; }
+      .tag { font-size: 13px; padding: 3px 9px; }
+      table { font-size: 15px; }
+      th, td { padding: 11px 12px; }
+      .dna-card h3 { font-size: 17.5px; }
+      .dna-list { font-size: 15px; }
+      .callout { font-size: 15px; }
+      .pillar h4 { font-size: 17.5px; }
+      .pillar p { font-size: 14.5px; }
+    }
+
+    /* 1-Click 100-Person Classroom Extra-Large Mode */
+    body.projector-xl { font-size: 20px; }
+    body.projector-xl .masthead h1 { font-size: 40px; }
+    body.projector-xl .sec-head h2 { font-size: 27px; }
+    body.projector-xl table { font-size: 17.5px; }
+    body.projector-xl .dna-list, body.projector-xl .callout, body.projector-xl .pillar p { font-size: 17.5px; }
+    body.projector-xl .kpi-val { font-size: 36px; }
+
+    /* Mobile optimization */
+    @media (max-width: 640px) {
+      .poster { padding: 0 12px; margin-top: 14px; }
+      .masthead { padding: 20px 18px; }
+      .section { padding: 16px 14px; }
+      .btn { min-height: 44px; font-size: 14px; }
+      .seg-btn { min-height: 42px; font-size: 13.5px; }
+      #infoXlBtn { display: none; }
+    }
+
     /* Print optimization */
     @media print {
       .top-bar, .seg-group { display: none !important; }
@@ -415,13 +455,14 @@
         <span class="seal">3-YEAR INFOGRAPHIC</span>
         <div>
           <strong>恒耀工業 × 恒耀國際｜三年溫室氣體盤查與稽核缺失總結資訊圖表</strong>
-          <span>2023–2025 ISO 14064-1:2018 盤查數據演變 × 德國萊因（TÜV Rheinland）外部查證缺失剖析</span>
+          <span>2027/01/14 恒耀工業 701 教育訓練室・2023–2025 盤查數據 × 德國萊因（TÜV）查證缺失剖析</span>
         </div>
       </div>
       <div class="top-actions">
+        <button class="btn" id="infoXlBtn" onclick="toggleInfoXL()">🔍 教室大字 A+</button>
         <a class="btn" href="index.html">← 返回 1/14 互動教學簡報</a>
-        <a class="btn" href="index.html#exam">前往線上測驗</a>
-        <button class="btn btn-gold" onclick="window.print()">🖨️ 列印 / 匯出 PDF 簡報</button>
+        <a class="btn" href="index.html#exam">📱 前往手機線上測驗</a>
+        <button class="btn btn-gold" onclick="window.print()">🖨️ 列印 / 匯出 PDF</button>
       </div>
     </div>
   </header>
@@ -429,9 +470,9 @@
   <main class="poster">
     <!-- Hero Masthead -->
     <section class="masthead">
-      <div class="kicker">BOLTUN INDUSTRIAL × QST INTERNATIONAL // 2023–2025 EXECUTIVE SUMMARY</div>
+      <div class="kicker">2027/01/14 恒耀工業 701 教育訓練室 // BOLTUN × QST 2023–2025 EXECUTIVE SUMMARY</div>
       <h1>恒耀雙公司三年溫盤數據趨勢 × 外部查證缺失總體檢</h1>
-      <p>彙整 2023–2025 年經第三方確信／查證之永續報告書與 ISO 14064-1 盤查報告，以及德國萊因（TÜV Rheinland）歷次發現報告（48303209 001、48286341 001 與 2024 查證觀察紀錄），作為每年 1/14 內稽團隊的實戰復盤與管理決策總結。</p>
+      <p>彙整 2023–2025 年經第三方確信／查證之永續報告書與 ISO 14064-1 盤查報告，以及德國萊因（TÜV Rheinland）歷次發現報告（48303209 001、48286341 001 與 2024 查證觀察紀錄），作為 2027/01/14 內稽團隊的實戰復盤與管理決策總結。</p>
       <div class="legend-row">
         <span class="legend-pill"><span class="dot" style="background:#4B86B4;"></span>恒耀工業（Boltun）｜基準年 2023・全廠製造基地</span>
         <span class="legend-pill"><span class="dot" style="background:#359B7E;"></span>恒耀國際（QST）｜2025 重設基準年（仁德搬遷→歸仁廠）</span>
@@ -937,6 +978,18 @@ function renderFindingsChart() {
   document.getElementById('chartFindings').innerHTML = svg;
 }
 
+function toggleInfoXL() {
+  const on = document.body.classList.toggle('projector-xl');
+  localStorage.setItem('boltun_iso14064_projector_xl', on ? '1' : '0');
+  const btn = document.getElementById('infoXlBtn');
+  if (btn) {
+    btn.style.background = on ? '#F6C86E' : '';
+    btn.style.color = on ? '#0F2537' : '';
+    btn.textContent = on ? '🔍 教室大字：已開啟' : '🔍 教室大字 A+';
+  }
+}
+
+if (localStorage.getItem('boltun_iso14064_projector_xl') === '1') toggleInfoXL();
 setChartMode('total');
 renderFindingsChart();
 </script>
