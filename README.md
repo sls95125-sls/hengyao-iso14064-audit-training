@@ -3,6 +3,7 @@
 專為每年 **1 月 14 日** 恒耀工業（Boltun）與恒耀國際（QST）ISO 14064-1:2018 內部稽核員教育訓練與分組工作分配打造之網頁版互動教學簡報（60 分鐘課程設計）與線上測驗系統。
 
 - **公開上課網址（GitHub Pages）**：https://sls95125-sls.github.io/hengyao-iso14064-audit-training/
+- **三年溫盤與稽核缺失總結資訊圖表**：https://sls95125-sls.github.io/hengyao-iso14064-audit-training/infographic.html
 - **直達線上認證考試**：https://sls95125-sls.github.io/hengyao-iso14064-audit-training/#exam
 - **成績留存 Google 試算表**：[ISO14064-1 內稽教育訓練線上測驗成績留存表](https://docs.google.com/spreadsheets/d/1Ds4ifoJ9HiyzNJ0ApPURbLhdXteeInGAPImaiOlhEuw/edit)
 
