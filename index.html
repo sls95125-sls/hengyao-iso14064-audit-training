@@ -1630,7 +1630,7 @@
  * 1. CONFIG & CONSTANTS
  * ============================================================================ */
 const SHEET_ID = '1Ds4ifoJ9HiyzNJ0ApPURbLhdXteeInGAPImaiOlhEuw';
-const DEFAULT_GAS_URL = ''; // 部署 Apps Script 後可寫死於此，或透過網址參數 ?gas=... / 右上角「試算表設定」即時綁定
+const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwVtmELuczk_LZDvJiFHtkN7o0eK5XsxQPJU9AMIIda2n8sHZ8K3bBxk5aa2Ocvxk4K/exec'; // 已綁定正式後台 Web App，學員免設定即可自動讀寫 Google 試算表
 const STORAGE_KEY_GAS = 'boltun_iso14064_gas_url';
 const STORAGE_KEY_RECORDS = 'boltun_iso14064_exam_records';
 const STORAGE_KEY_SCORES = 'boltun_iso14064_group_scores';
@@ -2956,13 +2956,11 @@ async function loadCloudDashboard() {
 
 function updateShareLinkField() {
   const url = getGasUrl();
-  const base = window.location.origin + window.location.pathname;
+  const base = window.location.protocol === 'file:'
+    ? 'https://sls95125-sls.github.io/hengyao-iso14064-audit-training/'
+    : (window.location.origin + window.location.pathname);
   const out = document.getElementById('shareLinkOutput');
-  if (window.location.protocol === 'file:') {
-    out.value = url ? `https://sls95125-sls.github.io/hengyao-iso14064-audit-training/?gas=${encodeURIComponent(url)}` : 'https://sls95125-sls.github.io/hengyao-iso14064-audit-training/';
-  } else {
-    out.value = url ? `${base}?gas=${encodeURIComponent(url)}` : base;
-  }
+  out.value = (url && url !== DEFAULT_GAS_URL) ? `${base}?gas=${encodeURIComponent(url)}` : base;
 }
 
 function copyShareLink(directExam) {
