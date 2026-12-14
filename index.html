@@ -1,0 +1,3053 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>恒耀集團 ISO 14064-1 內部稽核實戰解謎課程與線上測驗</title>
+  <meta name="description" content="恒耀工業與恒耀國際每年1月14日 ISO 14064-1 內稽教育訓練互動簡報、真實缺失案例解謎找碴、分組稽核工作分配與線上認證測驗系統。" />
+  <style>
+    :root {
+      --bg-canvas: #F6F4EE;
+      --bg-paper: #FFFFFF;
+      --bg-subtle: #EFECE3;
+      --bg-ink-soft: #E7EEF4;
+      --ink-primary: #102436;
+      --ink-secondary: #3C5063;
+      --ink-muted: #647789;
+      --border: #D9D5C9;
+      --border-strong: #B9B3A3;
+      --accent-navy: #0F2537;
+      --accent-teal: #0F6E56;
+      --accent-teal-bg: #E6F4EF;
+      --accent-crimson: #B8332A;
+      --accent-crimson-bg: #FDECEB;
+      --accent-amber: #A66810;
+      --accent-amber-bg: #FEF5E4;
+      --accent-blue: #1D5A8A;
+      --accent-blue-bg: #EBF3FA;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(16, 36, 54, 0.06);
+      --shadow-md: 0 6px 20px rgba(16, 36, 54, 0.08);
+      --shadow-lg: 0 14px 36px rgba(16, 36, 54, 0.14);
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Top Header & Module Stepper ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--accent-navy);
+      color: #F7F9FB;
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-seal {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #1B3B56;
+      border: 1px solid rgba(255,255,255,0.22);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      color: #F6C86E;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      color: #FFFFFF;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: #B4C6D6;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      min-width: 48px;
+      text-align: center;
+      color: #F6C86E;
+    }
+
+    .timer-display.urgent { color: #FF8A80; }
+
+    .btn-top {
+      background: rgba(255,255,255,0.11);
+      color: #F7F9FB;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-top:hover { background: rgba(255,255,255,0.2); }
+    .btn-top.active { background: #F6C86E; color: var(--accent-navy); border-color: #F6C86E; font-weight: 700; }
+
+    .btn-mini {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.24);
+      color: #E2ECF5;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-mini:hover { background: rgba(255,255,255,0.18); }
+
+    /* Stepper Nav */
+    .stepper-wrap {
+      background: #17334A;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stepper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      overflow-x: auto;
+      gap: 2px;
+      scrollbar-width: thin;
+    }
+
+    .step-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: #B9CBDC;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .step-tab:hover { color: #FFFFFF; background: rgba(255,255,255,0.06); }
+    .step-tab.active {
+      color: #FFFFFF;
+      font-weight: 700;
+      border-bottom-color: #F6C86E;
+      background: rgba(255,255,255,0.09);
+    }
+
+    .step-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.12);
+      color: #D9E5F0;
+    }
+
+    .step-tab.active .step-time {
+      background: #F6C86E;
+      color: var(--accent-navy);
+      font-weight: 700;
+    }
+
+    /* Group Scoreboard Strip */
+    .scoreboard-bar {
+      display: none;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .scoreboard-bar.open { display: block; }
+    .scoreboard-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+    }
+    .score-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      flex-shrink: 0;
+    }
+    .score-chip strong { font-size: 13px; color: var(--ink-primary); }
+    .score-val {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-teal);
+      min-width: 24px;
+      text-align: center;
+    }
+    .score-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .score-btn:hover { background: var(--accent-navy); color: #fff; border-color: var(--accent-navy); }
+
+    /* ===== Main Stage ===== */
+    .stage {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+
+    .slide { display: none; animation: fadeUp 0.24s ease-out; }
+    .slide.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--accent-navy);
+    }
+
+    .case-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      margin-bottom: 4px;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .slide-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Badges & Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .tag-boltun { background: var(--accent-blue-bg); color: var(--accent-blue); border: 1px solid #C2DAF0; }
+    .tag-qst { background: var(--accent-teal-bg); color: var(--accent-teal); border: 1px solid #B7E0D2; }
+    .tag-crimson { background: var(--accent-crimson-bg); color: var(--accent-crimson); border: 1px solid #F3C3BF; }
+    .tag-amber { background: var(--accent-amber-bg); color: var(--accent-amber); border: 1px solid #F3D9A6; }
+    .tag-navy { background: #E9EEF3; color: var(--accent-navy); border: 1px solid #CBD6E2; }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card { margin-top: 16px; }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .puzzle-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .puzzle-layout, .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* KPI / Stat Strip */
+    .stat-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      position: relative;
+    }
+    .stat-label { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0;
+      line-height: 1.2;
+    }
+    .stat-note { font-size: 12px; color: var(--ink-secondary); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--accent-navy); color: #FFFFFF; }
+    .btn-primary:hover { background: #1B3B56; }
+    .btn-teal { background: var(--accent-teal); color: #FFFFFF; }
+    .btn-teal:hover { background: #0B5542; }
+    .btn-outline { background: var(--bg-paper); color: var(--ink-primary); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--bg-subtle); }
+    .btn-danger-outline { background: var(--bg-paper); color: var(--accent-crimson); border-color: #E6A9A4; }
+    .btn-danger-outline:hover { background: var(--accent-crimson-bg); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    /* ===== Interactive Puzzle / Spot-the-Error Components ===== */
+    .mission-banner {
+      background: var(--accent-amber-bg);
+      border: 1px solid #EBD09B;
+      border-left: 4px solid var(--accent-amber);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .mission-banner p { margin: 0; font-size: 14px; color: #543406; }
+
+    .progress-counter {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-paper);
+      border: 1px solid #DFC285;
+      color: var(--accent-navy);
+      white-space: nowrap;
+    }
+    .progress-counter.complete {
+      background: var(--accent-teal);
+      color: #FFFFFF;
+      border-color: var(--accent-teal);
+    }
+
+    /* Audit Evidence Tables & Clickable Clues */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-paper);
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    table.audit-table th {
+      background: #EDF1F5;
+      color: var(--ink-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    table.audit-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.audit-table tr:last-child td { border-bottom: none; }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    /* Clickable Row / Clue Card */
+    .clue-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .clue-row:hover { background: #FFFDF7; }
+    .clue-row.found-bug { background: var(--accent-crimson-bg) !important; }
+    .clue-row.found-ok { background: var(--accent-teal-bg) !important; }
+
+    .clue-card {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+      position: relative;
+    }
+    .clue-card + .clue-card { margin-top: 12px; }
+    .clue-card:hover {
+      border-color: var(--accent-amber);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .clue-card.found-bug {
+      border-color: var(--accent-crimson);
+      background: #FFF9F8;
+    }
+    .clue-card.found-ok {
+      border-color: var(--accent-teal);
+      background: #F4FBF8;
+    }
+
+    .clue-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .clue-stamp {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .stamp-pending { background: var(--bg-subtle); color: var(--ink-muted); }
+    .stamp-bug { background: var(--accent-crimson); color: #FFFFFF; }
+    .stamp-ok { background: var(--accent-teal); color: #FFFFFF; }
+
+    /* Finding Explanation Panel */
+    .findings-panel {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .finding-item {
+      border: 1px solid #F0C2BE;
+      border-left: 4px solid var(--accent-crimson);
+      background: #FFFDFC;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .finding-item h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--accent-crimson);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .diff-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 12.5px;
+    }
+    .diff-wrong {
+      background: var(--accent-crimson-bg);
+      padding: 7px 9px;
+      border-radius: 5px;
+      color: #7D1D16;
+    }
+    .diff-right {
+      background: var(--accent-teal-bg);
+      padding: 7px 9px;
+      border-radius: 5px;
+      color: #0B4D3C;
+    }
+
+    .finding-empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--ink-muted);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+    }
+
+    .discussion-box {
+      margin-top: 14px;
+      background: var(--accent-blue-bg);
+      border: 1px solid #C4DCF0;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      font-size: 13.5px;
+      color: #133B5C;
+    }
+    .discussion-box strong { display: block; margin-bottom: 4px; color: var(--accent-navy); }
+
+    .toast-inline {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+    .toast-inline.show { display: block; animation: fadeUp 0.18s ease; }
+    .toast-ok { background: var(--accent-teal-bg); color: #0B4D3C; border: 1px solid #A7DBC9; }
+    .toast-bug { background: var(--accent-crimson-bg); color: #7D1D16; border: 1px solid #F0B6B1; }
+
+    /* Sub-tabs inside slides */
+    .subtabs {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .subtab {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .subtab.active {
+      background: var(--bg-paper);
+      color: var(--accent-navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Audit Methods Cards */
+    .method-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .method-card h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--accent-navy); }
+    .method-card p { margin: 0; font-size: 13px; color: var(--ink-secondary); }
+
+    /* Assignment Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .input, .select {
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .input:focus, .select:focus {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 1px;
+      border-color: var(--accent-blue);
+    }
+
+    /* Workflow Steps */
+    .workflow-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 820px) { .workflow-row { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .workflow-row { grid-template-columns: 1fr; } }
+    .wf-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent-navy);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+    .wf-num { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--accent-amber); }
+    .wf-card h5 { margin: 3px 0 5px; font-size: 14px; color: var(--ink-primary); }
+    .wf-card p { margin: 0; font-size: 12.5px; color: var(--ink-secondary); }
+
+    /* ===== Online Exam Module ===== */
+    .exam-login-box {
+      max-width: 660px;
+      margin: 0 auto;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ink-primary);
+    }
+    .field .req { color: var(--accent-crimson); }
+    .field .input, .field .select { width: 100%; }
+
+    .question-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
+    }
+    .question-card.unanswered-alert {
+      border-color: var(--accent-crimson);
+      box-shadow: 0 0 0 3px rgba(184, 51, 42, 0.14);
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .q-num {
+      font-family: var(--font-mono);
+      background: var(--accent-navy);
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .opt-list { display: grid; gap: 8px; }
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      font-size: 14px;
+    }
+    .opt-label:hover { border-color: var(--accent-blue); background: #F7FAFD; }
+    .opt-label.selected {
+      border-color: var(--accent-navy);
+      background: var(--accent-blue-bg);
+      font-weight: 600;
+    }
+    .opt-label input { margin-top: 3px; accent-color: var(--accent-navy); }
+
+    /* Result Banner */
+    .result-hero {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border);
+      background: var(--bg-paper);
+      margin-bottom: 18px;
+    }
+    .result-hero.pass { border-color: var(--accent-teal); background: #F3FBF7; }
+    .result-hero.fail { border-color: var(--accent-crimson); background: #FFF7F6; }
+
+    .review-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .review-card.is-correct { border-left-color: var(--accent-teal); }
+    .review-card.is-wrong { border-left-color: var(--accent-crimson); background: #FFFDFC; }
+
+    /* Bottom Footer Nav */
+    .slide-footer {
+      max-width: 1240px;
+      margin: 26px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal (Admin & Google Sheets Config) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 36, 54, 0.56);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-paper);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      background: var(--accent-navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-body { padding: 20px; }
+    .code-box {
+      background: #13212E;
+      color: #E2ECF5;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 12px;
+      border-radius: 8px;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    /* Bar chart inline SVG helper */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 62px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .bar-track {
+      height: 14px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .sync-ok { background: var(--accent-teal-bg); color: #0B5542; border: 1px solid #9BD9C4; }
+    .sync-warn { background: var(--accent-amber-bg); color: #7C4D08; border: 1px solid #EBD09B; }
+    .sync-err { background: var(--accent-crimson-bg); color: var(--accent-crimson); border: 1px solid #F0B6B1; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TOP HEADER ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-seal">14064</div>
+        <div class="brand-text">
+          <h1>恒耀工業 × 恒耀國際｜ISO 14064-1 內稽實戰解謎課程</h1>
+          <span>每年 1/14 內部稽核員教育訓練・真實外部查證缺失找碴・分組作業・線上認證考</span>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="timer-pill" title="課堂小組討論／測驗倒數計時器">
+          <span>計時</span>
+          <span id="timerDisplay" class="timer-display">05:00</span>
+          <button class="btn-mini" onclick="setTimer(180)">3分</button>
+          <button class="btn-mini" onclick="setTimer(300)">5分</button>
+          <button class="btn-mini" onclick="setTimer(600)">10分</button>
+          <button class="btn-mini" id="timerToggleBtn" onclick="toggleTimer()">開始</button>
+        </div>
+        <button class="btn-top" id="scoreboardToggle" onclick="toggleScoreboard()">小組計分板</button>
+        <button class="btn-top" onclick="openAdminModal()">試算表設定</button>
+      </div>
+    </div>
+
+    <nav class="stepper-wrap" aria-label="60分鐘課程導覽">
+      <div class="stepper" id="stepperNav">
+        <button class="step-tab active" data-slide="0" onclick="goSlide(0)">
+          <span class="step-time">00-05m</span>01 任務簡報
+        </button>
+        <button class="step-tab" data-slide="1" onclick="goSlide(1)">
+          <span class="step-time">05-15m</span>02 關卡一：邊界與電力
+        </button>
+        <button class="step-tab" data-slide="2" onclick="goSlide(2)">
+          <span class="step-time">15-25m</span>03 關卡二：類別一陷阱
+        </button>
+        <button class="step-tab" data-slide="3" onclick="goSlide(3)">
+          <span class="step-time">25-35m</span>04 關卡三：係數與GWP
+        </button>
+        <button class="step-tab" data-slide="4" onclick="goSlide(4)">
+          <span class="step-time">35-45m</span>05 關卡四：類別三＆四
+        </button>
+        <button class="step-tab" data-slide="5" onclick="goSlide(5)">
+          <span class="step-time">45-50m</span>06 分組內稽工作分配
+        </button>
+        <button class="step-tab" data-slide="6" onclick="goSlide(6)">
+          <span class="step-time">50-60m</span>07 線上認證考試 (10題)
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== COLLAPSIBLE GROUP SCOREBOARD ===== -->
+  <div class="scoreboard-bar" id="scoreboardBar">
+    <div class="scoreboard-inner" id="scoreboardInner"></div>
+  </div>
+
+  <!-- ===== MAIN STAGE ===== -->
+  <main class="stage">
+
+    <!-- ==================== SLIDE 0: 任務簡報 ==================== -->
+    <section class="slide active" id="slide-0">
+      <div class="slide-header">
+        <div>
+          <div class="case-kicker">MODULE 01 // 00–05 MIN・COURSE BRIEFING</div>
+          <h2 class="slide-title">從「背條文」升級為「抓真兇」：恒耀雙公司真實缺失實戰訓練</h2>
+          <p class="slide-subtitle">取材自 2024–2026 年德國萊因（TÜV Rheinland）外部查證發現報告，透過 4 大解謎找碴關卡，建立內稽人員的鷹眼。</p>
+        </div>
+        <div class="header-meta">
+          <span class="tag tag-boltun">恒耀工業 Report 48303209 001</span>
+          <span class="tag tag-qst">恒耀國際 Report 48286341 001</span>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:18px;">
+        <div class="stat-box">
+          <div class="stat-label">恒耀工業 2025 查證總排放</div>
+          <div class="stat-num">180,056 <span style="font-size:13px;font-weight:600;color:var(--ink-muted)">tCO₂e</span></div>
+          <div class="stat-note">類別 4 佔 88.3%・類別 2 佔 7.7%・類別 3 佔 3.7%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">恒耀國際 2025 查證總排放</div>
+          <div class="stat-num">56,550 <span style="font-size:13px;font-weight:600;color:var(--ink-muted)">tCO₂e</span></div>
+          <div class="stat-note">基準年重設為 2025（仁德搬遷→新增歸仁廠）</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">雙公司真實歷史缺失案例</div>
+          <div class="stat-num" style="color:var(--accent-crimson);">16 <span style="font-size:14px;font-weight:700;">處破綻</span></div>
+          <div class="stat-note">拆解為 4 大實戰解謎關卡・現場點擊找碴</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">課後線上認證測驗標準</div>
+          <div class="stat-num" style="color:var(--accent-teal);">≥ 70 <span style="font-size:14px;font-weight:700;">分及格</span></div>
+          <div class="stat-note">10 題實戰單選・可重考・寫入 Google 試算表</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">
+            <span>雙公司 TÜV 外部查證五大高頻地雷分布</span>
+            <span class="tag tag-amber">2024–2026 實錄統計</span>
+          </h3>
+          <div style="margin-top:10px;">
+            <div class="bar-row">
+              <strong>活動數據誤植／遺漏</strong>
+              <div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--accent-crimson);"></div></div>
+              <span class="mono" style="text-align:right;font-weight:700;">最高頻</span>
+            </div>
+            <div class="bar-row">
+              <strong>係數／熱值／GWP選錯</strong>
+              <div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--accent-amber);"></div></div>
+              <span class="mono" style="text-align:right;font-weight:700;">高風險</span>
+            </div>
+            <div class="bar-row">
+              <strong>計算邏輯／平均失真</strong>
+              <div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--accent-blue);"></div></div>
+              <span class="mono" style="text-align:right;font-weight:700;">中高頻</span>
+            </div>
+            <div class="bar-row">
+              <strong>組織邊界與分攤扣除</strong>
+              <div class="bar-track"><div class="bar-fill" style="width:54%;background:var(--accent-teal);"></div></div>
+              <span class="mono" style="text-align:right;font-weight:700;">重大性</span>
+            </div>
+            <div class="bar-row" style="margin-bottom:0;">
+              <strong>文件來源與程序時機</strong>
+              <div class="bar-track"><div class="bar-fill" style="width:45%;background:#5B6D80;"></div></div>
+              <span class="mono" style="text-align:right;font-weight:700;">常忽略</span>
+            </div>
+          </div>
+          <div class="discussion-box">
+            <strong>核心洞察：為什麼內稽要「找碴」而不是「走過場」？</strong>
+            過去內稽常出現「NC = 0、OFI = 0」，但一週後外部查證員進場卻一口氣開出 6–10 項觀察事項。今天 4 個關卡的每一題，都是恒耀真實被德國萊因抓到的血淚案例！
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <span>60 分鐘課程節奏與內稽四心法</span>
+            <span class="tag tag-navy">實質性門檻 5%｜顯著性門檻 3%</span>
+          </h3>
+          <div class="grid-2" style="gap:10px;margin-bottom:14px;">
+            <div class="method-card">
+              <h4>1. 順查（Re-tracing）</h4>
+              <p>從「原始憑證／發票／電費單」追蹤至盤查清冊，揪出<strong>遺漏（完整性）</strong>。</p>
+            </div>
+            <div class="method-card">
+              <h4>2. 逆查（Vouching）</h4>
+              <p>從「盤查清冊數字」回溯至 ERP／採購單，揪出<strong>誤混、重複、虛報（準確性）</strong>。</p>
+            </div>
+            <div class="method-card">
+              <h4>3. 重算（Re-computation）</h4>
+              <p>親自核對 <code>活動數據 × 係數 × GWP</code> 與單位換算，絕不盲信系統自動加總。</p>
+            </div>
+            <div class="method-card">
+              <h4>4. 利益迴避（絕對紅線）</h4>
+              <p>內稽員<strong>不得查核自己所屬單位</strong>（例如：總務不查公務車、生管不查盤元）。</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:8px;border-top:1px solid var(--border);">
+            <span style="font-size:13px;color:var(--ink-secondary);">遊戲規則：每關小組討論 3–5 分鐘，輪流點選可疑項目，抓對 1 處加 10 分！</span>
+            <button class="btn btn-primary" onclick="goSlide(1)">進入解謎關卡一 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 1: 關卡一 邊界與用電迷宮 ==================== -->
+    <section class="slide" id="slide-1">
+      <div class="slide-header">
+        <div>
+          <div class="case-kicker">CASE FILE 01 // 05–15 MIN・BOUNDARY &amp; ELECTRICITY</div>
+          <h2 class="slide-title">關卡一：邊界與用電迷宮 — 消失的度數與不速之客</h2>
+          <p class="slide-subtitle">請小組化身查證員，檢視以下「恒耀國際（QST）2025 組織邊界與外購電力盤查摘錄表」，點擊你認為有缺失的列！</p>
+        </div>
+        <div class="header-meta">
+          <span class="tag tag-qst">真實案例：恒耀國際 2024 &amp; 2026 TÜV 查證</span>
+          <span class="progress-counter" id="prog-p1">已找出 0 / 4 處真實缺失</span>
+        </div>
+      </div>
+
+      <div class="mission-banner">
+        <p><strong>小組任務：</strong>下表共有 6 列資料，其中藏有 <strong>4 處真實外部查證缺失</strong>（其餘 2 列為合規項目）。請討論後直接點擊可疑列進行稽核判定！</p>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="revealAll('p1')">講師一鍵揭曉</button>
+          <button class="btn btn-outline btn-sm" onclick="resetPuzzle('p1')">重置本關</button>
+        </div>
+      </div>
+
+      <div class="puzzle-layout">
+        <div>
+          <div class="table-wrap">
+            <table class="audit-table" id="table-p1">
+              <thead>
+                <tr>
+                  <th style="width:110px;">查核項目</th>
+                  <th>盤查清冊／報告書填報內容（節錄）</th>
+                  <th style="width:92px;">判定狀態</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="toast-p1" class="toast-inline"></div>
+          <div class="discussion-box">
+            <strong>小組討論引導題（建議計時 3 分鐘）：</strong>
+            1. 如果 1/14 執行內稽時，12 月下旬的台電電費單還沒寄來，受查證單位可以直接先填「0」結案嗎？正確的追蹤機制是什麼？<br />
+            2. 廠區內若有關係企業或承租戶共用電表（如元澍生物科技），或者總公司位於商辦大樓（長榮 3F/4F），內稽時該如何用「邊界法」交叉驗證？
+          </div>
+        </div>
+
+        <div class="findings-panel">
+          <h3 class="card-title">
+            <span>🔍 本關已解鎖之 TÜV 真實查證解析</span>
+            <span class="tag tag-crimson" id="badge-p1">0 / 4</span>
+          </h3>
+          <div id="findings-p1">
+            <div class="finding-empty">請點擊左側表格中你認為有破綻的資料列，解鎖恒耀國際真實查證紀錄與修正前後數值對照。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: 關卡二 類別一陷阱 ==================== -->
+    <section class="slide" id="slide-2">
+      <div class="slide-header">
+        <div>
+          <div class="case-kicker">CASE FILE 02 // 15–25 MIN・CATEGORY 1 DIRECT EMISSIONS</div>
+          <h2 class="slide-title">關卡二：類別一隱藏陷阱 — 油料連動、焊條含碳率與背負式割草機</h2>
+          <p class="slide-subtitle">類別一雖然總量佔比不高，卻是查證員現場勘查與單據核對最愛「一刀見血」的區域。請點選下方的 5 張證據卡片抓出 4 處真實缺失！</p>
+        </div>
+        <div class="header-meta">
+          <span class="tag tag-boltun">恒耀工業 2026</span>
+          <span class="tag tag-qst">恒耀國際 2024 &amp; 2026</span>
+          <span class="progress-counter" id="prog-p2">已找出 0 / 4 處真實缺失</span>
+        </div>
+      </div>
+
+      <div class="mission-banner">
+        <p><strong>小組任務：</strong>以下 5 張為類別一（固定燃燒、移動燃燒、製程、逸散）現場抽查檔案，請揪出 <strong>4 處真實缺失</strong>（含 1 張合規卡片）。</p>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="revealAll('p2')">講師一鍵揭曉</button>
+          <button class="btn btn-outline btn-sm" onclick="resetPuzzle('p2')">重置本關</button>
+        </div>
+      </div>
+
+      <div class="puzzle-layout">
+        <div>
+          <div id="cards-p2"></div>
+          <div id="toast-p2" class="toast-inline"></div>
+          <div class="discussion-box">
+            <strong>小組討論引導題（建議計時 3 分鐘）：</strong>
+            1. 為什麼「發電機試車時間」算錯，竟然會害「堆高機柴油」也跟著錯？遇到「總量相減法」時內稽員該特別警覺什麼？<br />
+            2. 承辦人整理焊條購買紀錄時，為何不能直接把「採購公斤數」丟進排放係數計算？
+          </div>
+        </div>
+
+        <div class="findings-panel">
+          <h3 class="card-title">
+            <span>🔍 本關已解鎖之 TÜV 真實查證解析</span>
+            <span class="tag tag-crimson" id="badge-p2">0 / 4</span>
+          </h3>
+          <div id="findings-p2">
+            <div class="finding-empty">請點擊左側類別一單據卡片進行找碴，找出油料連動、含碳率、固定/移動源歸類與人小時誤植陷阱。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: 關卡三 係數與 GWP 密碼戰 ==================== -->
+    <section class="slide" id="slide-3">
+      <div class="slide-header">
+        <div>
+          <div class="case-kicker">CASE FILE 03 // 25–35 MIN・FACTORS, HEATING VALUES &amp; GWP</div>
+          <h2 class="slide-title">關卡三：係數與 GWP 密碼戰 — 差一個版本或小數點就破功</h2>
+          <p class="slide-subtitle">活動數據對了，結果係數表、熱值公告機關、GWP 或單位貼錯，整欄重算！請檢查這份「係數引用核對表」，抓出 4 處真實地雷！</p>
+        </div>
+        <div class="header-meta">
+          <span class="tag tag-boltun">恒耀工業 2026</span>
+          <span class="tag tag-qst">恒耀國際 2024 &amp; 2026</span>
+          <span class="progress-counter" id="prog-p3">已找出 0 / 4 處真實缺失</span>
+        </div>
+      </div>
+
+      <div class="mission-banner">
+        <p><strong>小組任務：</strong>檢查下表 5 筆係數、熱值、GWP 與文件來源設定，點選出 <strong>4 處被 TÜV 點名修正的項目</strong>（1 筆為正確範本）。</p>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="revealAll('p3')">講師一鍵揭曉</button>
+          <button class="btn btn-outline btn-sm" onclick="resetPuzzle('p3')">重置本關</button>
+        </div>
+      </div>
+
+      <div class="puzzle-layout">
+        <div>
+          <div class="table-wrap">
+            <table class="audit-table" id="table-p3">
+              <thead>
+                <tr>
+                  <th style="width:120px;">項目／參數</th>
+                  <th>清冊引用數值與來源說明</th>
+                  <th style="width:92px;">判定狀態</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="toast-p3" class="toast-inline"></div>
+          <div class="discussion-box">
+            <strong>實務秘訣：係數稽核三秒必查口訣「機・單・版」</strong>
+            <strong>① 機關對嗎？</strong>（環境部公告優先，非能源局統計熱值）<br />
+            <strong>② 單位配嗎？</strong>（公秉 KL vs 公噸 t vs 公升 L，切忌張冠李戴）<br />
+            <strong>③ 版本新嗎？</strong>（IPCC AR6 化石 CH₄=27.9 / 非化石 CH₄=27、環境部碳足跡資訊網最新名稱）
+          </div>
+        </div>
+
+        <div class="findings-panel">
+          <h3 class="card-title">
+            <span>🔍 本關已解鎖之 TÜV 真實查證解析</span>
+            <span class="tag tag-crimson" id="badge-p3">0 / 4</span>
+          </h3>
+          <div id="findings-p3">
+            <div class="finding-empty">請點擊左側係數與熱值核對表的可疑列，破解能源署熱值、GWP 27.9 vs 27、氧化觸媒與 LPG 熱值陷阱。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: 關卡四 類別三＆四億級重災區 ==================== -->
+    <section class="slide" id="slide-4">
+      <div class="slide-header">
+        <div>
+          <div class="case-kicker">CASE FILE 04 // 35–45 MIN・CATEGORY 3 &amp; 4 SUPPLY CHAIN</div>
+          <h2 class="slide-title">關卡四：類別三＆四億級重災區 — ERP 0公斤幽靈與棒鋼混入案</h2>
+          <p class="slide-subtitle">類別 3（運輸）與類別 4（採購商品）佔恒耀工業總排放 92% 以上！一筆 ERP 報表篩選失誤，就能讓排放量暴增數萬公噸。</p>
+        </div>
+        <div class="header-meta">
+          <span class="tag tag-boltun">恒耀工業 2025/2026</span>
+          <span class="tag tag-qst">恒耀國際 2024/2026</span>
+          <span class="progress-counter" id="prog-p4">已找出 0 / 4 處真實缺失</span>
+        </div>
+      </div>
+
+      <div class="mission-banner">
+        <p><strong>小組任務：</strong>檢視以下「採購原物料 ERP 報表」與「委外／下游運輸清冊」共 5 筆資料，揪出 <strong>4 處重大缺失</strong>（含 1 筆合規項目）！</p>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="revealAll('p4')">講師一鍵揭曉</button>
+          <button class="btn btn-outline btn-sm" onclick="resetPuzzle('p4')">重置本關</button>
+        </div>
+      </div>
+
+      <div class="puzzle-layout">
+        <div>
+          <div id="cards-p4"></div>
+          <div id="toast-p4" class="toast-inline"></div>
+
+          <!-- 2024 vs 2025 Anomaly Visual Card -->
+          <div class="card" style="margin-top:14px;background:#FFFDF9;border-color:#E5CE9E;">
+            <h4 style="margin:0 0 8px;font-size:14.5px;color:var(--accent-navy);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <span>📊 趨勢異常查核實例：恒耀工業 2025 內稽初版「下游運輸暴增 9 倍」警示</span>
+              <span class="tag tag-crimson">年度比對必查</span>
+            </h4>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--ink-secondary);">
+              在 2025 內稽初版分析中，類別 3 下游運輸曾從 2024 年 <strong>7,110 tCO₂e</strong> 異常暴增至 <strong>66,612 tCO₂e（+837%）</strong>；經內稽團隊比對出口報單（Export Declarations）、提單（B/L）與延噸公里（TKM）單位邏輯後，最終查證修正為 <strong>5,525.06 tCO₂e</strong>！
+            </p>
+            <svg viewBox="0 0 560 96" width="100%" style="max-height:96px;display:block;" role="img" aria-label="下游運輸年度異常對比圖">
+              <text x="4" y="24" font-size="12" fill="#3C5063" font-weight="700">2024 實績</text>
+              <rect x="112" y="11" width="46" height="18" rx="4" fill="#1D5A8A"></rect>
+              <text x="166" y="24" font-size="12" fill="#102436" font-family="monospace" font-weight="700">7,110 tCO₂e</text>
+
+              <text x="4" y="54" font-size="12" fill="#B8332A" font-weight="700">2025 內稽初版</text>
+              <rect x="112" y="41" width="330" height="18" rx="4" fill="#B8332A"></rect>
+              <text x="450" y="54" font-size="12" fill="#B8332A" font-family="monospace" font-weight="800">66,612 (+837%!)</text>
+
+              <text x="4" y="84" font-size="12" fill="#0F6E56" font-weight="700">2025 查證定稿</text>
+              <rect x="112" y="71" width="36" height="18" rx="4" fill="#0F6E56"></rect>
+              <text x="156" y="84" font-size="12" fill="#0F6E56" font-family="monospace" font-weight="700">5,525.06 tCO₂e（揪出異常後修正）</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="findings-panel">
+          <h3 class="card-title">
+            <span>🔍 本關已解鎖之 TÜV 真實查證解析</span>
+            <span class="tag tag-crimson" id="badge-p4">0 / 4</span>
+          </h3>
+          <div id="findings-p4">
+            <div class="finding-empty">請點擊左側採購與運輸證據卡進行找碴，抓出棒鋼混入、ERP 0kg 幽靈、木棧板單一平均失真與 TKM 誤植！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: 分組內部稽核工作分配 ==================== -->
+    <section class="slide" id="slide-5">
+      <div class="slide-header">
+        <div>
+          <div class="case-kicker">MODULE 06 // 45–50 MIN・AUDIT GROUP ASSIGNMENTS</div>
+          <h2 class="slide-title">年度內部稽核分組工作分配與高風險查核清單</h2>
+          <p class="slide-subtitle">依據恒耀工業（GM81A）與恒耀國際（GHG-P02-A）正式內部查證計畫編組，已自動標註各組必查之歷史缺失地雷！</p>
+        </div>
+        <div class="header-meta">
+          <span class="tag tag-crimson">絕對紅線：查證員不得查核自己單位</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div class="subtabs" style="margin-bottom:0;">
+            <button class="subtab active" id="assignTabBoltun" onclick="switchAssignCompany('boltun')">恒耀工業（GM81A・14組）</button>
+            <button class="subtab" id="assignTabQst" onclick="switchAssignCompany('qst')">恒耀國際（GHG-P02-A・13組）</button>
+          </div>
+          <div class="filter-bar" style="margin-bottom:0;">
+            <select id="assignDeptFilter" class="select" onchange="renderAssignments()" aria-label="篩選部門">
+              <option value="">顯示全部參與部門</option>
+            </select>
+            <input id="assignSearch" class="input" type="search" placeholder="搜尋項目／單位／地雷關鍵字..." oninput="renderAssignments()" style="width:220px;" />
+          </div>
+        </div>
+
+        <div id="assignMetaNote" style="font-size:13px;color:var(--ink-secondary);margin-bottom:12px;"></div>
+
+        <div class="table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th style="width:52px;">組別</th>
+                <th style="width:130px;">查證方（稽核組）</th>
+                <th style="width:155px;">受查證方（被稽核）</th>
+                <th>查證類別與項目</th>
+                <th style="width:270px;">今日課程對照：本組必查地雷</th>
+              </tr>
+            </thead>
+            <tbody id="assignTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="workflow-row">
+        <div class="wf-card">
+          <div class="wf-num">STEP 01 // 計畫啟動</div>
+          <h5>GM81A / GHG-P02-A</h5>
+          <p>確認組織邊界、查證分組與時程；<strong>先確認各單位活動數據與佐證已產出</strong>（避免 2024 程序觀察事項重演）。</p>
+        </div>
+        <div class="wf-card">
+          <div class="wf-num">STEP 02 // 現場與文件查驗</div>
+          <h5>GM81B / GHG-P02-B</h5>
+          <p>運用順查、逆查、重算與現場觀察，逐項紀錄符合／不符合／建議事項，並請受查證主管簽章確認。</p>
+        </div>
+        <div class="wf-card">
+          <div class="wf-num">STEP 03 // 缺點與限期矯正</div>
+          <h5>GM81C / GHG-P02-C</h5>
+          <p>凡發現缺失或待觀察事項即開立矯正單，受查證單位須於<strong>一週內完成矯正</strong>並檢附佐證文件。</p>
+        </div>
+        <div class="wf-card">
+          <div class="wf-num">STEP 04 // 彙總報告與外審</div>
+          <h5>GM81D / GHG-P02-D</h5>
+          <p>推動小組統一修正盤查清冊與報告書，產出內部查證報告，銜接德國萊因（TÜV）第三方合理保證查證。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: 線上認證考試 ==================== -->
+    <section class="slide" id="slide-6">
+      <div class="slide-header">
+        <div>
+          <div class="case-kicker">MODULE 07 // 50–60 MIN・ONLINE CERTIFICATION EXAM</div>
+          <h2 class="slide-title">ISO 14064-1 內稽實戰認證線上測驗（10 題單選）</h2>
+          <p class="slide-subtitle">請登入公司別、部門與員工編號開始測驗；滿分 100 分，<strong>及格門檻 70 分</strong>，未及格或欲精進皆可重考，每次成績將留存至 Google 試算表。</p>
+        </div>
+        <div class="header-meta">
+          <span id="examSyncBadge" class="sync-pill sync-warn">檢查 Google 試算表連線中...</span>
+        </div>
+      </div>
+
+      <!-- STEP A: Login -->
+      <div id="examLoginView" class="exam-login-box">
+        <div class="card">
+          <h3 class="card-title">
+            <span>應考學員身分登入</span>
+            <span class="tag tag-teal">及格門檻 70 分・允許重考</span>
+          </h3>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
+            成績將依您的「部門」與「員工編號」自動登錄至《ISO14064-1 內稽教育訓練線上測驗成績留存表》，並納入部門及格率彙整。
+          </p>
+
+          <form id="examLoginForm" onsubmit="startExam(event)">
+            <div class="form-grid">
+              <div class="field">
+                <label for="loginCompany">公司別 <span class="req">*</span></label>
+                <select id="loginCompany" class="select" required>
+                  <option value="恒耀工業股份有限公司">恒耀工業股份有限公司 (Boltun)</option>
+                  <option value="恒耀國際股份有限公司">恒耀國際股份有限公司 (QST)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="loginDept">部門別 <span class="req">*</span></label>
+                <select id="loginDept" class="select" required>
+                  <option value="">-- 請選擇所屬部門 --</option>
+                  <option value="總務部">總務部</option>
+                  <option value="人力資源部">人力資源部</option>
+                  <option value="財會部">財會部</option>
+                  <option value="資訊部">資訊部</option>
+                  <option value="品保部">品保部</option>
+                  <option value="資材部">資材部</option>
+                  <option value="業務一部">業務一部</option>
+                  <option value="業務二部">業務二部</option>
+                  <option value="工程部">工程部</option>
+                  <option value="生產技術部">生產技術部</option>
+                  <option value="生管部">生管部</option>
+                  <option value="製造一部">製造一部</option>
+                  <option value="製造二部">製造二部</option>
+                  <option value="製造部">製造部</option>
+                  <option value="後處理部">後處理部</option>
+                  <option value="造機部">造機部</option>
+                  <option value="表面處理部">表面處理部</option>
+                  <option value="環安室">環安室</option>
+                  <option value="線材部">線材部</option>
+                  <option value="物流管理部">物流管理部</option>
+                  <option value="助理室">助理室</option>
+                  <option value="其他">其他</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="loginEmpId">員工編號 <span class="req">*</span></label>
+                <input id="loginEmpId" class="input mono" type="text" required placeholder="例如：B3111 或 10248" maxlength="24" oninput="previewEmpHistory()" />
+              </div>
+              <div class="field">
+                <label for="loginName">姓名（建議填寫）</label>
+                <input id="loginName" class="input" type="text" placeholder="例如：王小明" maxlength="24" />
+              </div>
+            </div>
+
+            <div id="empHistoryHint" style="display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--accent-blue-bg);border:1px solid #C2DAF0;font-size:13px;color:var(--accent-navy);"></div>
+
+            <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+              <span style="font-size:12.5px;color:var(--ink-muted);">共 10 題單選題，每題 10 分，選項順序自動隨機排列。</span>
+              <button type="submit" class="btn btn-teal">開始作答（10 題）→</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- STEP B: Quiz Questions -->
+      <div id="examQuizView" style="display:none;">
+        <div class="card" style="margin-bottom:16px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div style="font-size:14px;">
+            <strong id="activeUserLabel"></strong>
+            <span class="tag tag-navy" id="activeAttemptBadge" style="margin-left:8px;">第 1 次作答</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;font-size:13.5px;">
+            <span>作答進度：<strong class="mono" id="answeredProgress">0 / 10</strong></span>
+            <span>耗時：<strong class="mono" id="examElapsed">00:00</strong></span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="backToLogin()">切換帳號</button>
+          </div>
+        </div>
+
+        <form id="quizForm" onsubmit="submitExam(event)">
+          <div id="quizQuestionsContainer"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;">
+            <span id="quizValidationMsg" style="color:var(--accent-crimson);font-weight:700;font-size:14px;"></span>
+            <button type="submit" id="submitExamBtn" class="btn btn-primary" style="padding:12px 26px;font-size:15px;">交卷並上傳成績至 Google 試算表</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP C: Result & Review -->
+      <div id="examResultView" style="display:none;">
+        <div id="resultHero" class="result-hero">
+          <div id="scoreRingWrap" style="flex-shrink:0;"></div>
+          <div style="flex:1;min-width:240px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <span id="resultPassTag" class="tag"></span>
+              <span id="resultAttemptTag" class="tag tag-navy"></span>
+              <span id="resultSyncStatus" class="sync-pill"></span>
+            </div>
+            <h3 id="resultHeadline" style="margin:0 0 6px;font-size:22px;"></h3>
+            <p id="resultSubtext" style="margin:0 0 12px;font-size:14px;color:var(--ink-secondary);"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-teal" onclick="retakeExam()">🔄 立即重考（保留部門/工號，重新洗牌）</button>
+              <button class="btn btn-outline" id="retrySyncBtn" style="display:none;" onclick="retryLastSync()">☁️ 重新同步至 Google 試算表</button>
+              <button class="btn btn-outline" onclick="backToLogin()">切換其他學員登入</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">
+            <span>逐題詳解與恒耀真實案例對照</span>
+            <span class="tag tag-amber">錯題標示紅框，建議閱讀後重考衝滿分</span>
+          </h3>
+          <div id="examReviewList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER NAV ===== -->
+    <div class="slide-footer">
+      <button class="btn btn-outline" id="prevSlideBtn" onclick="stepSlide(-1)">← 上一單元</button>
+      <div style="font-size:12.5px;color:var(--ink-muted);text-align:center;">
+        恒耀工業 × 恒耀國際｜ISO 14064-1:2018 內部查證教育訓練・支援鍵盤 <code class="mono">←</code> <code class="mono">→</code> 切換單元
+      </div>
+      <button class="btn btn-primary" id="nextSlideBtn" onclick="stepSlide(1)">下一單元 →</button>
+    </div>
+  </main>
+
+  <!-- ===== ADMIN / GOOGLE SHEETS CONFIG MODAL ===== -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="adminModalTitle">Google 試算表成績連動設定與課堂紀錄管理</h3>
+        <button class="btn-mini" onclick="closeAdminModal()" style="font-size:14px;padding:3px 9px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--accent-teal-bg);border:1px solid #B7E0D2;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:13.5px;">
+          <strong>已建置之成績留存 Google 試算表：</strong><br />
+          <a href="https://docs.google.com/spreadsheets/d/1Ds4ifoJ9HiyzNJ0ApPURbLhdXteeInGAPImaiOlhEuw/edit" target="_blank" rel="noopener" style="color:var(--accent-teal);font-weight:700;word-break:break-all;">
+            https://docs.google.com/spreadsheets/d/1Ds4ifoJ9HiyzNJ0ApPURbLhdXteeInGAPImaiOlhEuw/edit
+          </a>
+          <div style="margin-top:4px;font-size:12.5px;color:#0B4D3C;">內含「測驗成績紀錄」與「部門及格率彙整」雙分頁，已內建及格門檻 70 分條件式格式與動態統計公式。</div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label for="gasUrlInput">Google Apps Script 網頁應用程式網址（Web App URL）</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="gasUrlInput" class="input mono" type="url" style="flex:1;min-width:260px;" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+            <button class="btn btn-primary btn-sm" onclick="saveGasUrl()">儲存設定</button>
+            <button class="btn btn-outline btn-sm" onclick="testGasConnection()">測試連線</button>
+          </div>
+          <div id="gasTestStatus" style="margin-top:6px;font-size:12.5px;"></div>
+        </div>
+
+        <div class="field" style="margin-bottom:16px;">
+          <label for="shareLinkOutput">含 GAS 設定之學員分享網址（貼給學員或轉成 QR Code，免手動設定）</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <input id="shareLinkOutput" class="input mono" type="text" readonly style="flex:1;min-width:260px;background:var(--bg-subtle);" />
+            <button class="btn btn-outline btn-sm" onclick="copyShareLink(false)">複製課程簡報網址</button>
+            <button class="btn btn-teal btn-sm" onclick="copyShareLink(true)">複製直達測驗網址 (#exam)</button>
+          </div>
+          <div id="shareCopyToast" style="font-size:12px;color:var(--accent-teal);font-weight:700;"></div>
+        </div>
+
+        <!-- 雲端即時成績看板（由 Google 試算表後台 API 即時拉取） -->
+        <div style="border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:16px;background:#FAFAF7;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong style="font-size:14.5px;color:var(--accent-navy);">☁️ 講師即時雲端成績看板（Google 試算表即時同步）</strong>
+            <button class="btn btn-primary btn-sm" onclick="loadCloudDashboard()">🔄 重新整理雲端成績</button>
+          </div>
+          <div id="cloudDashStatus" style="font-size:12.5px;color:var(--ink-muted);margin-bottom:10px;">完成上方 Web App 網址設定後，即可即時查看全體學員作答進度與未及格補考名單。</div>
+          <div id="cloudDashKpis" class="grid-4" style="display:none;margin-bottom:12px;gap:10px;"></div>
+          <div id="cloudPendingRetake" style="display:none;background:var(--accent-crimson-bg);border:1px solid #F0B6B1;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#7D1D16;"></div>
+          <div id="cloudDashTableWrap" class="table-wrap" style="display:none;max-height:220px;overflow:auto;">
+            <table class="audit-table" style="font-size:12px;">
+              <thead>
+                <tr>
+                  <th>時間</th><th>公司</th><th>部門</th><th>工號</th><th>姓名</th><th>次數</th><th>分數</th><th>狀態</th><th>錯題</th>
+                </tr>
+              </thead>
+              <tbody id="cloudRecordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <details style="margin-bottom:16px;border:1px solid var(--border);border-radius:8px;padding:10px 14px;">
+          <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--accent-navy);">首次啟用 60 秒部署步驟 &amp; 一鍵複製 Apps Script 程式碼（Code.gs）</summary>
+          <ol style="font-size:13px;color:var(--ink-secondary);padding-left:20px;margin:10px 0;">
+            <li>開啟上方 Google 試算表 → 點選上方選單「<strong>擴充功能</strong>」→「<strong>Apps Script</strong>」。</li>
+            <li>刪除原本的 <code>myFunction()</code>，點擊下方「一鍵複製 Code.gs」貼上並按 <code>Ctrl+S</code> 儲存。</li>
+            <li>點選右上角「<strong>部署</strong>」→「<strong>新增部署作業</strong>」→ 類型選「<strong>網頁應用程式</strong>」。</li>
+            <li>執行身分選「<strong>我</strong>」、誰可以存取選「<strong>所有人</strong>」→ 按「部署」並完成 Google 授權。</li>
+            <li>將產生的 <code>https://script.google.com/macros/s/.../exec</code> 貼回上方輸入框並儲存即可！</li>
+          </ol>
+          <div style="margin-bottom:8px;">
+            <button class="btn btn-teal btn-sm" onclick="copyGasCode()">📋 一鍵複製完整 Code.gs</button>
+            <span id="copyCodeToast" style="font-size:12px;color:var(--accent-teal);margin-left:8px;font-weight:700;"></span>
+          </div>
+          <pre class="code-box" id="gasCodeBlock"></pre>
+        </details>
+
+        <div style="border-top:1px solid var(--border);padding-top:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong style="font-size:14px;">本機暫存／備援測驗紀錄（<span id="localRecordCount">0</span> 筆）</strong>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="exportLocalCsv()">⬇️ 匯出 CSV (Excel相容)</button>
+              <button class="btn btn-danger-outline btn-sm" onclick="clearLocalRecords()">清除本機暫存</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:220px;overflow:auto;">
+            <table class="audit-table" style="font-size:12px;">
+              <thead>
+                <tr>
+                  <th>時間</th><th>公司</th><th>部門</th><th>工號</th><th>姓名</th><th>次數</th><th>分數</th><th>狀態</th><th>雲端同步</th>
+                </tr>
+              </thead>
+              <tbody id="localRecordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ============================================================================
+ * 1. CONFIG & CONSTANTS
+ * ============================================================================ */
+const SHEET_ID = '1Ds4ifoJ9HiyzNJ0ApPURbLhdXteeInGAPImaiOlhEuw';
+const DEFAULT_GAS_URL = ''; // 部署 Apps Script 後可寫死於此，或透過網址參數 ?gas=... / 右上角「試算表設定」即時綁定
+const STORAGE_KEY_GAS = 'boltun_iso14064_gas_url';
+const STORAGE_KEY_RECORDS = 'boltun_iso14064_exam_records';
+const STORAGE_KEY_SCORES = 'boltun_iso14064_group_scores';
+const PASS_THRESHOLD = 70;
+
+const GAS_SOURCE_CODE = `const SPREADSHEET_ID = '${SHEET_ID}';
+const SHEET_NAME = '測驗成績紀錄';
+const PASS_SCORE = 70;
+
+function ensureSheet_() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(['提交時間','公司別','部門','員工編號','姓名','作答次數','分數','及格狀態','答對題數','錯題編號','作答耗時(秒)','訓練年度/場次']);
+  }
+  return sheet;
+}
+
+function doGet(e) {
+  try {
+    const params = (e && e.parameter) ? e.parameter : {};
+    const action = params.action || 'ping';
+    if (action === 'ping') {
+      return createJsonOutput_({ ok: true, message: 'ISO 14064-1 測驗成績雙向 API 運作正常', spreadsheetId: SPREADSHEET_ID });
+    }
+    const sheet = ensureSheet_();
+    const rows = sheet.getDataRange().getValues();
+    if (action === 'history' && params.empId) {
+      const empId = String(params.empId).trim().toUpperCase();
+      let attempts = 0, bestScore = null, lastStatus = '';
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][3]).trim().toUpperCase() === empId) {
+          attempts++;
+          const sc = Number(rows[i][6]);
+          if (!isNaN(sc) && (bestScore === null || sc > bestScore)) bestScore = sc;
+          lastStatus = String(rows[i][7] || '');
+        }
+      }
+      return createJsonOutput_({ ok: true, empId, attempts, bestScore, passed: bestScore !== null && bestScore >= PASS_SCORE, lastStatus });
+    }
+    if (action === 'dashboard') {
+      const empMap = {}, records = [];
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i];
+        const empId = String(r[3] || '').trim().toUpperCase();
+        if (!empId) continue;
+        const score = Number(r[6] || 0);
+        const rec = {
+          timestamp: r[0] instanceof Date ? Utilities.formatDate(r[0], 'Asia/Taipei', 'yyyy-MM-dd HH:mm:ss') : String(r[0] || ''),
+          company: String(r[1] || ''), department: String(r[2] || ''), empId, empName: String(r[4] || ''),
+          attemptNo: Number(r[5] || 1), score, passStatus: String(r[7] || (score >= PASS_SCORE ? '及格' : '未及格(需重考)')),
+          correctText: String(r[8] || ''), wrongQuestions: String(r[9] || '無'), durationSec: Number(r[10] || 0)
+        };
+        records.push(rec);
+        if (!empMap[empId]) empMap[empId] = { empId, empName: rec.empName, company: rec.company, department: rec.department, attempts: 0, bestScore: -1 };
+        empMap[empId].attempts++;
+        if (score > empMap[empId].bestScore) empMap[empId].bestScore = score;
+        if (rec.empName && rec.empName !== '未填寫') empMap[empId].empName = rec.empName;
+      }
+      const uniqueList = Object.keys(empMap).map(k => empMap[k]);
+      const passedUsers = uniqueList.filter(u => u.bestScore >= PASS_SCORE);
+      const pendingRetake = uniqueList.filter(u => u.bestScore < PASS_SCORE).sort((a, b) => a.department.localeCompare(b.department));
+      records.reverse();
+      return createJsonOutput_({
+        ok: true,
+        summary: {
+          totalSubmissions: records.length, uniqueExaminees: uniqueList.length,
+          passedExaminees: passedUsers.length, pendingRetakeCount: pendingRetake.length,
+          passRatePct: uniqueList.length ? Math.round((passedUsers.length / uniqueList.length) * 1000) / 10 : 0
+        },
+        pendingRetake, recentRecords: records.slice(0, 100)
+      });
+    }
+    return createJsonOutput_({ ok: true, message: 'Ready' });
+  } catch (err) { return createJsonOutput_({ ok: false, error: String(err) }); }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(15000);
+    const data = JSON.parse((e && e.postData && e.postData.contents) ? e.postData.contents : '{}');
+    const department = String(data.department || '').trim();
+    const empId = String(data.empId || '').trim().toUpperCase();
+    if (!department || !empId) return createJsonOutput_({ ok: false, error: '缺少必填欄位：部門或員工編號' });
+    const sheet = ensureSheet_();
+    const existingRows = sheet.getDataRange().getValues();
+    let prevAttempts = 0;
+    for (let i = 1; i < existingRows.length; i++) {
+      if (String(existingRows[i][3]).trim().toUpperCase() === empId) prevAttempts++;
+    }
+    const attemptNo = prevAttempts + 1;
+    const score = Number(data.score || 0);
+    const passStatus = score >= PASS_SCORE ? '及格' : '未及格(需重考)';
+    const timestamp = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm:ss');
+    sheet.appendRow([
+      timestamp, String(data.company || ''), department, empId, String(data.empName || '未填寫'),
+      attemptNo, score, passStatus, (data.correctCount || 0) + ' / ' + (data.totalQuestions || 10),
+      String(data.wrongQuestions || '無'), Number(data.durationSec || 0), String(data.sessionLabel || 'ISO14064-1 內稽教育訓練')
+    ]);
+    return createJsonOutput_({ ok: true, timestamp, attemptNo, score, passStatus });
+  } catch (err) { return createJsonOutput_({ ok: false, error: String(err) }); }
+  finally { lock.releaseLock(); }
+}
+
+function createJsonOutput_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+/* ============================================================================
+ * 2. AUTHENTIC HISTORICAL CASE DATA (恒耀工業 & 恒耀國際 TÜV FINDINGS)
+ * ============================================================================ */
+const PUZZLES = {
+  p1: {
+    type: 'table',
+    totalBugs: 4,
+    items: [
+      {
+        id: 'p1-1',
+        isBug: true,
+        col1: '基準年設定',
+        col2: '2025 年仁德廠（1-8 月）搬遷並新增「歸仁廠（9-12 月）」，組織邊界已變更；報告書仍沿用「基準年：2024 年」未重新設定。',
+        source: '恒耀國際 2026 TÜV 發現報告 #1 (文件)',
+        title: '新增廠區（歸仁廠）未變更基準年',
+        wrong: '沿用舊基準年 2024 年',
+        right: '變更基準年為 2025 年',
+        principle: '一致性（Consistency）｜組織邊界結構性變更且達顯著性門檻（3%）時須重設基準年。'
+      },
+      {
+        id: 'p1-2',
+        isBug: false,
+        col1: '彙總方法與邊界',
+        col2: '採用「營運控制權法」，盤查期間 2025/01/01–2025/12/31，涵蓋長榮 3F/4F、保安廠、勝利廠 52/56 號、仁德廠（1-8月）與歸仁廠（9-12月）。',
+        okMsg: '此項合規！營運控制權法與 1/1–12/31 時間邊界定義清楚且完整。'
+      },
+      {
+        id: 'p1-3',
+        isBug: true,
+        col1: '跨年電費單缺漏',
+        col2: '因 1 月底尚未收到年末台電帳單，勝利廠 52/56 號（12/24–12/31）、長榮 3F/4F（12/11–12/31）及歸仁廠（12/1–12/31）用電暫不計入並直接結案。',
+        source: '恒耀國際 2026 TÜV 發現報告 #2 (數據)',
+        title: '跨年度尾段電費單缺漏未追蹤補正',
+        wrong: '缺 12 月尾段度數直接歸零結算',
+        right: '列管追蹤並於收到電費單後依日數比例補正',
+        principle: '完整性（Completeness）｜必須涵蓋完整 365 天，跨月電費單須按天數切分並留存補正紀錄。'
+      },
+      {
+        id: 'p1-4',
+        isBug: true,
+        col1: '歸仁廠電表扣除',
+        col2: '歸仁廠總電表漏算 2025/08/29–08/31 用電 9,360 kWh；且廠內非邊界單位「元澍生物科技」8/29–8/31 及 11/1–12/31 用電量未自總表扣除。',
+        source: '恒耀國際 2026 TÜV 發現報告 #2 (數據)',
+        title: '漏算試運轉天數 & 未扣除他公司（元澍生技）用電',
+        wrong: '漏算 9,360 kWh 且混入元澍生技用電',
+        right: '補計 8/29–8/31 度數，並依分表扣除元澍生技用電',
+        principle: '相關性 & 準確性｜非屬組織控制邊界之外部公司用電須明確扣除並附電表抄表佐證。'
+      },
+      {
+        id: 'p1-5',
+        isBug: true,
+        col1: '大樓公共電費',
+        col2: '長榮路辦公室（3F、4F）承租於商辦大樓內，僅統計獨立電表度數，每月隨管理費分攤之「公共用電度數」未納入外購電力計算。',
+        source: '恒耀國際 2024 TÜV 觀察事項 #1 (計算方法)',
+        title: '遺漏承租辦公大樓之分攤公共用電',
+        wrong: '總用電量 25,438.2137 千度（漏公共電）',
+        right: '納入分攤公共電後修正為 25,445.4517 千度',
+        principle: '完整性（Completeness）｜承租商辦若電費單列有分攤公共用電，應一併納入類別 2。'
+      },
+      {
+        id: 'p1-6',
+        isBug: false,
+        col1: '保證等級與氣體',
+        col2: '類別 1–4 採「合理保證等級」，實質性門檻 5%，鑑別溫室氣體包含 CO₂、CH₄、N₂O 與 HFCs（冷媒逸散）。',
+        okMsg: '此項合規！與 ISO 14064-3 合理保證及恒耀國際查證方案設定完全一致。'
+      }
+    ]
+  },
+
+  p2: {
+    type: 'cards',
+    totalBugs: 4,
+    items: [
+      {
+        id: 'p2-1',
+        isBug: true,
+        companyTag: '恒耀工業 2026',
+        tagClass: 'tag-boltun',
+        cardTitle: '證據 A｜緊急發電機試車紀錄 & 堆高機柴油公式',
+        body: '盤查方式：堆高機柴油＝「全廠柴油總採購量 − 發電機耗油量」。清冊原將各廠發電機全年統一以相同試車分鐘數估算，未區分 1–8 月（10 分鐘/月）與 9–12 月（15 分鐘/月）之變更。（延伸對照：恒耀國際 2024 更曾誤扣長榮辦公室自行購買之發電機用油！）',
+        source: '恒耀工業 2026 發現報告 #02 & 恒耀國際 2024 #4',
+        title: '發電機試車時間錯誤，連鎖波及堆高機耗油量',
+        wrong: '未分段計時，導致發電機與堆高機油耗雙雙失準',
+        right: '發電機修正為 304.44 L；堆高機連動修正為 44,431.56 L',
+        principle: '準確性 & 重算（Re-computation）｜採「相減法」時，一個設備算錯會引發連鎖誤差；且扣除項必須來自同一採購池！'
+      },
+      {
+        id: 'p2-2',
+        isBug: true,
+        companyTag: '恒耀工業 2026',
+        tagClass: 'tag-boltun',
+        cardTitle: '證據 B｜類別 1.3 製程排放 — 焊條使用量',
+        body: '造機部與製二部提報全年焊條消耗重量，彙整時直接將「焊條總重量」作為含碳活動數據乘算排放係數，未乘上焊條本身的「含碳率（0.08%）」。',
+        source: '恒耀工業 2026 TÜV 發現報告 #02 (數據)',
+        title: '焊條重量遺漏乘算含碳率（0.08%）',
+        wrong: '直接以焊條全重計入活動數據（高估逾千倍）',
+        right: '乘上含碳率 0.08%，修正活動數據為 0.000224 ton',
+        principle: '準確性（Accuracy）｜焊條、乙炔、潤滑劑等製程排放，必須核對 SDS／規格書確認有效碳含量或化學成分比例。'
+      },
+      {
+        id: 'p2-3',
+        isBug: true,
+        companyTag: '恒耀國際 2024',
+        tagClass: 'tag-qst',
+        cardTitle: '證據 C｜廠區除草作業 — 背負式割草機用油',
+        body: '總務單位因割草機添加「車用汽油」，且操作人員會背著在廠區四處走動除草，故於排放源鑑別表將其歸類為「類別 1.2 移動式燃燒源」。',
+        source: '恒耀國際 2024 TÜV 觀察事項 #1 (計算方法)',
+        title: '背負式割草機誤歸為「移動源」',
+        wrong: '歸類為類別 1.2 移動式燃燒源',
+        right: '背負式機型屬「類別 1.1 固定式燃燒源」',
+        principle: '相關性 & 分類正確性｜移動源係指交通運輸載具／自走機具；人力背負式設備應歸類為固定源並套用固定源係數。'
+      },
+      {
+        id: 'p2-4',
+        isBug: true,
+        companyTag: '恒耀國際 2026',
+        tagClass: 'tag-qst',
+        cardTitle: '證據 D｜類別 1.4 化糞池甲烷逸散 — 員工出勤工時',
+        body: '人資部提供長榮路 3F 各月員工工作時數以推算化糞池逸散，經抽查出勤系統原始報表，發現 2 月份「請假總時數」欄位輸入有誤，導致實際在勤人小時偏差。',
+        source: '恒耀國際 2026 TÜV 發現報告 #2 (數據)',
+        title: '長榮路 3F 二月份請假總時數誤植',
+        wrong: '沿用誤植之請假時數計算化糞池工時',
+        right: '核對人資出勤報表，修正為 9,421 人小時',
+        principle: '逆查（Vouching）｜人資工時非僅核對總人數，須抽查單月「應出勤 − 請假 + 加班」原始系統檔是否一致。'
+      },
+      {
+        id: 'p2-5',
+        isBug: false,
+        companyTag: '合規範例',
+        tagClass: 'tag-navy',
+        cardTitle: '證據 E｜冷媒設備逐年汰換之逸散分攤原則',
+        body: '若廠區冷氣空調設備於盤查年度中旬（例如 7 月）報廢汰換，依據冷媒原填充量、逸散率與實際運轉之月／日比率分攤計算逸散量，並留存設備報廢與新購安裝單據。',
+        okMsg: '此項合規！這正是 TÜV 於 2024 查證提出的最佳實務建議：年中汰換冷媒設備須依月／日比率分攤計算。'
+      }
+    ]
+  },
+
+  p3: {
+    type: 'table',
+    totalBugs: 4,
+    items: [
+      {
+        id: 'p3-1',
+        isBug: true,
+        col1: '汽柴油單位熱值',
+        col2: '車用汽油與柴油熱值引用「經濟部能源署（能源局）114 年修正之能源產品單位熱值表」，換算排放係數。',
+        source: '恒耀國際 2026 TÜV 發現報告 #3 (係數)',
+        title: '錯用能源署統計用熱值，未採環境部公告熱值',
+        wrong: '能源局 114 年能源產品單位熱值（僅供能源統計）',
+        right: '改採環境部 2025/02/13 公告之 113 年度車用汽、柴油熱值',
+        principle: '準確性 & 一致性｜溫室氣體盤查應優先引用主管機關「環境部」公告之排放係數與對應熱值。'
+      },
+      {
+        id: 'p3-2',
+        isBug: true,
+        col1: 'CH₄ 甲烷 GWP 值',
+        col2: '盤查清冊全表（含化糞池等非化石／生物源甲烷逸散）統一套用 IPCC AR6 之 CH₄ GWP 值 = 27.9。',
+        source: '恒耀國際 2026 TÜV 發現報告 #3 (係數)',
+        title: 'CH₄ GWP 值誤用 27.9，未修正為 27',
+        wrong: 'CH₄ GWP = 27.9（化石來源甲烷）',
+        right: '依查證規範更正為 CH₄ GWP = 27',
+        principle: '準確性（Accuracy）｜IPCC AR6 區分化石來源 CH₄ (29.8/27.9 舊版對照) 與非化石來源 CH₄ (27)，內稽必核 GWP 參數表！'
+      },
+      {
+        id: 'p3-3',
+        isBug: true,
+        col1: '公務車汽油 & LPG 係數單位',
+        col2: '公務車汽油套用一般未含觸媒之車用汽油係數；固定源 LPG 未對應熱值 5,993 kcal/L（且 2024 曾發生 LPG 單位將「公秉」誤植為「公噸」、係數寫成公噸/公噸）。',
+        source: '恒耀工業 2026 #03 & 恒耀國際 2024 #2',
+        title: '公務車未選「氧化觸媒」係數 & LPG 熱值／單位錯配',
+        wrong: '一般汽油係數；LPG 單位誤植公噸／熱值未對應',
+        right: '公務車改用「車用汽油-氧化觸媒」(CH₄=0.000794, N₂O=0.000254 kg/L)；LPG 採 5,993 kcal/L (CO₂=1.5833 kg/L) 且單位改公秉',
+        principle: '準確性 & 單位核對｜現代汽油公務車均具氧化觸媒；任何燃料都必須「活動數據單位 ≡ 係數分母單位」。'
+      },
+      {
+        id: 'p3-4',
+        isBug: true,
+        col1: '係數來源文件透明度',
+        col2: '報告書表 6 未區分各排放源對應係數來源，仍標示舊站名「環境部碳足跡資訊平台」；PET 打包帶採組合係數（2.74 + 1.07），卻僅標註 1.07 之 Ecoinvent 來源。',
+        source: '恒耀工業 2026 #01 & 恒耀國際 2024 #4',
+        title: '係數引用來源標示不完整且網站名稱過時',
+        wrong: '寫「環境部碳足跡資訊平台」、組合係數漏註 2.74 來源',
+        right: '更正為「環境部碳足跡資訊網」，逐項列明 113/2/5 公告表及組合係數每一成分來源',
+        principle: '透明度（Transparency）｜ISO 14064-1 要求報告書須揭露所有排放係數之完整引用來源，以便第三方重現計算。'
+      },
+      {
+        id: 'p3-5',
+        isBug: false,
+        col1: '外購電力排放係數',
+        col2: '恒耀工業 2025 年度盤查採用經濟部能源署最新公告之 2024 年度台灣電力排碳係數 0.474 kg CO₂e/kWh（並於清冊標註公告年度）。',
+        okMsg: '此項合規！使用最新公告之 2024 年度電力係數 0.474 kg CO₂e/kWh，而非沿用過時的 2022 年 0.495。'
+      }
+    ]
+  },
+
+  p4: {
+    type: 'cards',
+    totalBugs: 4,
+    items: [
+      {
+        id: 'p4-1',
+        isBug: true,
+        companyTag: '恒耀工業 2026 × 恒耀國際 2024',
+        tagClass: 'tag-boltun',
+        cardTitle: '證據 1｜類別 4.1 盤元採購總量（ERP 報表）',
+        body: '生管／原料單位匯出 2025 年盤元採購總量為 54,049.75 公噸；查證員逆查採購明細時，發現其中夾雜 4 筆「棒鋼」採購單（C250436、C250502、C250523、C250832）。（2024 恒耀國際更曾將 16,473 噸「線材半成品」混入 31,640 噸盤元！）',
+        source: '恒耀工業 2026 #02 & 恒耀國際 2024 #4',
+        title: '盤元活動數據混入「棒鋼」或「線材半成品」',
+        wrong: '恒耀工業 54,049.75 噸（含4筆棒鋼）／恒耀國際 31,640.31 噸（含半成品）',
+        right: '移除棒鋼修正為 53,994 噸／移除半成品修正為 15,167.24 噸',
+        principle: '逆查（Vouching）｜盤元佔全廠碳排最大宗，內稽必抽查 ERP 料號分類條件，確認無混入棒鋼、半成品或退貨單！'
+      },
+      {
+        id: 'p4-2',
+        isBug: true,
+        companyTag: '恒耀國際 2026',
+        tagClass: 'tag-qst',
+        cardTitle: '證據 2｜類別 3.1 & 4.1 購買商品 — 鎢鋼模具驗收報表',
+        body: '自 ERP 匯出 2025 年鎢鋼模具採購驗收報表，系統加總重量為 24.25357 公噸。未檢查報表中是否有異常欄位，直接代入排放係數計算。',
+        source: '恒耀國際 2026 TÜV 發現報告 #2 (數據)',
+        title: 'ERP 採購驗收報表暗藏「重量 = 0 kg」幽靈品項',
+        wrong: '未過濾 0 kg 漏建檔品項，原計 24.25357 公噸',
+        right: '透過系統修正補回單重後，調整為 25.66846 公噸',
+        principle: '完整性（Completeness）｜內稽收到 ERP 報表第一招：立刻對重量／數量欄做「篩選 = 0 或空白」與排序檢查！'
+      },
+      {
+        id: 'p4-3',
+        isBug: true,
+        companyTag: '恒耀國際 2026',
+        tagClass: 'tag-qst',
+        cardTitle: '證據 3｜類別 4.1 包材 — 木棧板進貨重量估算',
+        body: '廠內進貨多種不同尺寸與載重規格之木棧板，承辦人為求簡便，僅取「單一平均重量 × 總進貨片數」，算得總重量為 663.3233 公噸。',
+        source: '恒耀國際 2026 TÜV 發現報告 #4 (計算方法)',
+        title: '多規格木棧板以「單一平均值」計算導致失真',
+        wrong: '單一平均值法：663.3233 公噸（低估約 30 噸）',
+        right: '改採各規格個別重量加權計算：693.1671 公噸',
+        principle: '準確性（Accuracy）｜當規格重量差異顯著且系統有分規格數量時，不得以單一平均值偷懶估算。'
+      },
+      {
+        id: 'p4-4',
+        isBug: true,
+        companyTag: '恒耀工業 2026 & 恒耀國際 2026',
+        tagClass: 'tag-boltun',
+        cardTitle: '證據 4｜模具鋼總量 & 委外加工／下游運輸 TKM',
+        body: '類別 4 模具鋼活動數據總量填報 83.825061 公噸；類別 3 委外加工運輸活動數據填報 1,357,316.4034 TKM（另有恒耀國際柳營→高雄碼頭距離填 93.9 km 實為 93.0 km、上海海運重量尾數誤植）。',
+        source: '恒耀工業 2026 #02 & 恒耀國際 2026 #2',
+        title: '模具鋼重量、委外加工 TKM 與運輸距離／重量誤植',
+        wrong: '模具鋼 83.83 噸；委外運輸 1,357,316 TKM；陸運 93.9 km',
+        right: '模具鋼修正 73.25 噸；委外運輸修正 1,159,523 TKM；陸運修正 93.0 km',
+        principle: '重算 & 佐證比對｜運輸延噸公里（TKM = 噸 × 公里）最易發生貼錯格、單位（kg/ton）誤算或地圖路線未一致，務必抽查 3–5 筆重算！'
+      },
+      {
+        id: 'p4-5',
+        isBug: false,
+        companyTag: '合規範例',
+        tagClass: 'tag-navy',
+        cardTitle: '證據 5｜類別 4.3 營運廢棄物處理 — 聯單核對',
+        body: '依據環境部事業廢棄物申報三聯單清冊，逐筆核對一般／有害事業廢棄物重量與實際處理方式（焚化 0.327、固化 0.649 等對應係數），並保留三聯單 PDF 備查。',
+        okMsg: '此項合規！廢棄物以官方申報聯單為 S 級佐證，並依實際最終處理方式（焚化／掩埋／固化／再利用）對應正確係數。'
+      }
+    ]
+  }
+};
+
+/* ============================================================================
+ * 3. REAL INTERNAL AUDIT ASSIGNMENT DATA (GM81A & GHG-P02-A)
+ * ============================================================================ */
+const ASSIGNMENTS = {
+  boltun: {
+    meta: '表單編號：GM81A｜恒耀工業股份有限公司年度內部查證計畫（小組長：蔡炎興／謝穆鵲・共 14 組交叉查核）',
+    rows: [
+      { id: 'B01', auditor: '後處理部', auditee: '總務部', items: '類別一、四 公務車汽油、柴油', risk: '公務車須用「氧化觸媒」係數；熱值須採環境部公告！' },
+      { id: 'B02', auditor: '製一部', auditee: '總務部', items: '類別一 滅火器', risk: '確認 CO₂ 滅火器填充／換藥紀錄與重量換算。' },
+      { id: 'B03', auditor: '總務部', auditee: '人資部', items: '類別一 工作時數（員工／非員工・化糞池逸散）', risk: '抽查單月請假與加班時數，核對 CH₄ GWP = 27！' },
+      { id: 'B04', auditor: '生技部', auditee: '總務部／製二部', items: '類別一 冷媒', risk: '檢查年中汰換冷氣是否依月／日比率分攤，切忌直接填「罐數」。' },
+      { id: 'B05', auditor: '資材部', auditee: '造機部／製二部', items: '類別一、三、四 焊條', risk: '必查焊條重量是否乘上「含碳率 0.08%」！' },
+      { id: 'B06', auditor: '生管部', auditee: '總務部／製二部／資材部', items: '類別一、三、四 溫室氣體排放製程（WD40／乙炔／LPG／天然氣）', risk: 'LPG 須核對熱值 5,993 kcal/L 及單位（公秉 vs 公噸），確認為進貨量或使用量。' },
+      { id: 'B07', auditor: '造機部', auditee: '總務部', items: '類別一、四 廠內機具（堆高機柴油）', risk: '採「總柴油 − 發電機油耗」時，須與 B08 發電機試車油耗連動勾稽！' },
+      { id: 'B08', auditor: '製二部', auditee: '總務部', items: '類別一、四 緊急發電機', risk: '核對各廠各月實際試車分鐘數（如 1-8 月 10 分、9-12 月 15 分）及油耗率。' },
+      { id: 'B09', auditor: '製一部', auditee: '總務部', items: '類別二、四 電力排放', risk: '確認跨年 12 月尾段電費單齊全、無他公司共用電表、引用最新電力係數。' },
+      { id: 'B10', auditor: '總務部', auditee: '人資部', items: '類別三 員工通勤', risk: '抽查員工居住地至廠區距離（避免 2024 阿蓮距離誤植）與交通工具分類。' },
+      { id: 'B11', auditor: '品保部', auditee: '生管部／生技部／資材部／業二部', items: '類別三、四 上游運輸與採買（盤元／油品／塑料／模具／包材）', risk: '特級高風險！必查盤元是否混入棒鋼、模具鋼總量、ERP 0kg 漏建檔、木棧板加權！' },
+      { id: 'B12', auditor: '業二部', auditee: '業一部', items: '類別三 下游運輸與配送', risk: '年度比對異常必查！抽查出口報單、B/L 提單重量與 TKM 距離計算。' },
+      { id: 'B13', auditor: '業一部', auditee: '總務部／業二部', items: '類別四 營運廢棄物處理排放', risk: '核對環境部申報三聯單重量與處理方式（焚化／固化）係數。' },
+      { id: 'B14', auditor: '表面處理部', auditee: '總務部', items: '類別四 用水量（製造）', risk: '核對全年度自來水費單期別完整性，避免跨月漏計或重複計入。' }
+    ]
+  },
+  qst: {
+    meta: '表單編號：GHG-P02-A｜恒耀國際股份有限公司年度內部查證計畫（小組長：李健德・涵蓋長榮3F/4F、保安、勝利52/56、歸仁廠）',
+    rows: [
+      { id: 'Q01', auditor: '人資部', auditee: '環安室', items: '類別一 汽柴油（公務車/發電機）、非員工工時、冷媒；類別二 電力；類別四 用水/廢棄物', risk: '檢查跨年電費單、背負式割草機固定源歸類、環境部熱值公告！' },
+      { id: 'Q02', auditor: '環安室', auditee: '人資部', items: '類別一 冷媒、汽柴油、員工工時（化糞池）；類別二 電力（含公共電力）；類別三 員工通勤', risk: '長榮 3F/4F 公共電費分攤、2 月請假時數誤植、CH₄ GWP=27！' },
+      { id: 'Q03', auditor: '環安室', auditee: '助理室', items: '類別二 電力、類別四 購買能源與用水量（歸仁廠區）', risk: '歸仁廠 8/29–8/31 度數補計 & 扣除「元澍生物科技」分表用電！' },
+      { id: 'Q04', auditor: '財會部', auditee: '資材部', items: '類別一 汽柴油（廠內機具）、類別四 購買能源', risk: '堆高機扣除發電機用油時，確認不可誤扣長榮辦公室自行購買用油！' },
+      { id: 'Q05', auditor: '資材部', auditee: '財會部', items: '類別一 製程逸散（WD-40）、類別四 購買產品', risk: '核對 WD-40 購買發票、SDS 推進劑成分與重量單位換算。' },
+      { id: 'Q06', auditor: '後處理部', auditee: '製造部', items: '類別一 冷媒、類別四 購買產品', risk: '確認設備清冊與年中汰換分攤，檢核採購商品無漏計品項。' },
+      { id: 'Q07', auditor: '製造部', auditee: '後處理部', items: '類別一 冷媒；類別三 上游運輸（甲醇）；類別四 購買產品（甲醇、丙烷）', risk: '2024 曾漏算甲醇 478.18 噸！確認進貨量與類別 4 完整性。' },
+      { id: 'Q08', auditor: '後處理部', auditee: '製造部（保養）', items: '類別一 製程逸散（CO₂、焊條、乙炔）、冷媒', risk: '焊條重量須乘含碳率；確認乙炔與 CO₂ 鋼瓶重量單位換算。' },
+      { id: 'Q09', auditor: '製造部（保養）', auditee: '生管部（儲運）', items: '類別一 冷媒（歸仁廠）', risk: '新增歸仁廠空調與冰水主機清冊完整性與銘牌填充量查核。' },
+      { id: 'Q10', auditor: '物流管理部', auditee: '生管部（包材）', items: '類別三 上游運輸（包材）、下游運輸（國內）；類別四 包材', risk: '木棧板須依各規格加權計算（不可用單一平均）；PET 打包帶組合係數須註明全部來源！' },
+      { id: 'Q11', auditor: '生管部（包材）', auditee: '物流管理部', items: '類別三 下游運輸與配送（國內外陸海空運）', risk: '核對柳營→高雄碼頭距離（93.0 km）、海運出貨重量尾數與國內外公式一致性！' },
+      { id: 'Q12', auditor: '生技部（模具）', auditee: '線材部', items: '類別三 上游運輸（盤元）、類別四 盤元採購', risk: '高風險！核對盤元是否誤混入「線材半成品」或「棒鋼」！' },
+      { id: 'Q13', auditor: '線材部', auditee: '生技部（模具）', items: '類別三 上游運輸（模具）、類別四 模具（鎢鋼）', risk: '必查 ERP 驗收報表是否有「重量 = 0 kg」漏建檔品項！' }
+    ]
+  }
+};
+
+/* ============================================================================
+ * 4. 10 MULTIPLE-CHOICE EXAM QUESTIONS (GROUNDED IN BOLTUN & QST CASES)
+ * ============================================================================ */
+const EXAM_BANK = [
+  {
+    id: 1,
+    tag: '邊界與基準年',
+    q: '【恒耀國際實務案】2025 年度公司將仁德廠（1-8 月）搬遷並新增「歸仁廠（9-12 月）」，造成組織邊界結構性變更。依 ISO 14064-1:2018 規定應如何處理基準年？',
+    options: [
+      { text: '維持原 2024 基準年不變，僅於報告書備註說明搬遷即可', correct: false },
+      { text: '應變更並重新設定基準年為 2025 年，以維持跨年度比較之一致性', correct: true },
+      { text: '將歸仁廠排除於 2025 盤查範圍，待明年滿 12 個月再納入', correct: false },
+      { text: '僅在總排放量變動超過 20% 時才需要調整基準年', correct: false }
+    ],
+    explain: '恒耀國際 2026 TÜV 發現報告 #1 明確指出：2025 年度新增歸仁廠屬組織邊界重大變更（達顯著性門檻 3%），因此須變更基準年為 2025 年。'
+  },
+  {
+    id: 2,
+    tag: '類別二電力查核',
+    q: '【恒耀國際實務案】稽核歸仁廠與長榮路承租辦公室（3F/4F）之外購電力時，下列哪一項做法「完全符合」ISO 14064-1 邊界與完整性原則？',
+    options: [
+      { text: '承租商辦的公共電費分攤金額很小，可直接忽略只算獨立電表', correct: false },
+      { text: '1 月底尚未收到 12 月下旬電費單，先填 0 度結案明年再補', correct: false },
+      { text: '歸仁廠總電表須補計 8/29–8/31 度數、依分表扣除外部「元澍生物科技」用電，並追蹤補齊跨年電費單；長榮辦公室應計入分攤公共用電', correct: true },
+      { text: '將廠區內非組織邊界之外部公司用電一併納入，才能展現保守原則', correct: false }
+    ],
+    explain: '恒耀國際 2024 & 2026 查證實例：非邊界單位（元澍生技）用電須扣除、跨年電費單須追蹤補正、商辦分攤公共電費須納入計算。'
+  },
+  {
+    id: 3,
+    tag: '類別一油料連動',
+    q: '【恒耀工業 × 恒耀國際實務案】廠區堆高機柴油耗油量採「全廠柴油採購量 − 緊急發電機耗油量」計算時，內稽員最應該優先查核哪項風險？',
+    options: [
+      { text: '確認發電機各月實際試車時間（如 1-8 月 10 分鐘/月、9-12 月 15 分鐘/月）是否正確，且扣除之發電機用油確屬同一採購池（不可誤扣他廠自行購買用油）', correct: true },
+      { text: '將緊急發電機改歸類為移動式燃燒源，直接與堆高機合併使用同一個排放係數', correct: false },
+      { text: '直接以發電機年度「柴油採購量」作為實際燃燒排放量，不需考量試車運轉時數', correct: false },
+      { text: '只抽查 1 月份加油發票，推估全年 12 個月耗油量', correct: false }
+    ],
+    explain: '恒耀工業 2026 查證因發電機試車時間修正為 304.44 L，堆高機同步修正為 44,431.56 L；恒耀國際 2024 則曾誤扣長榮辦公室自行購買之發電機用油。'
+  },
+  {
+    id: 4,
+    tag: '類別一鑑別與含碳率',
+    q: '【雙公司實務案】關於類別一「焊條製程排放」與「背負式割草機」之查核，下列敘述何者正確？',
+    options: [
+      { text: '焊條直接以總購買重量乘算係數；背負式割草機因會走動屬移動源', correct: false },
+      { text: '焊條重量須乘上「含碳率（0.08%）」；背負式割草機非交通載具，應歸類為「固定式燃燒源」', correct: true },
+      { text: '焊條屬於類別 4 購買商品，不需計入類別 1；割草機屬於逸散排放', correct: false },
+      { text: '兩者排放量均小於 1%，無需納入盤查清冊', correct: false }
+    ],
+    explain: '恒耀工業 2026 發現焊條漏乘含碳率 0.08%（修正為 0.000224 ton）；恒耀國際 2024 查證指出背負式割草機應自移動源修正為固定源。'
+  },
+  {
+    id: 5,
+    tag: '熱值與排放係數',
+    q: '【雙公司實務案】內稽員檢視汽柴油熱值、公務車汽油與液化石油氣（LPG）係數時，以下哪一組設定「正確無誤」？',
+    options: [
+      { text: '汽柴油採用能源署統計用熱值；公務車採用未含觸媒之一般汽油係數', correct: false },
+      { text: '汽柴油採用環境部公告之車用汽柴油熱值；公務車採用「車用汽油-氧化觸媒」係數；固定源 LPG 對應活動數據單位（公秉/公升）與熱值 5,993 kcal/L', correct: true },
+      { text: 'LPG 活動數據單位寫公噸、係數單位寫公噸/公秉，由系統自動換算即可', correct: false },
+      { text: '報告書係數來源可持續標註「環境部碳足跡資訊平台」，無需更新名稱', correct: false }
+    ],
+    explain: '綜合恒耀國際 2026 #3（改採環境部 2025/02/13 公告熱值）與恒耀工業 2026 #01/#03（公務車氧化觸媒、LPG 5,993 kcal/L、更名「環境部碳足跡資訊網」）。'
+  },
+  {
+    id: 6,
+    tag: 'GWP 參數檢核',
+    q: '【恒耀國際實務案】2026 年德國萊因外部查證發現報告 #3 指出，清冊中甲烷（CH₄）的 GWP 值原先誤植為 27.9，現場應更正為何值？',
+    options: [
+      { text: '21（IPCC SAR）', correct: false },
+      { text: '25（IPCC AR4）', correct: false },
+      { text: '27（IPCC AR6 非化石來源對應值）', correct: true },
+      { text: '298（N₂O 舊值）', correct: false }
+    ],
+    explain: '恒耀國際 2026 TÜV 發現報告 #3 明確要求：CH₄ GWP 原選用 27.9，應更正為 27（IPCC AR6 對應非化石／生物源甲烷如化糞池逸散）。'
+  },
+  {
+    id: 7,
+    tag: '類別四 ERP 報表查核',
+    q: '【雙公司實務案】類別 4 原物料與模具採購佔全廠碳排極高比例。稽核 ERP 匯出之「盤元」與「鎢鋼模具」報表時，下列哪項查核動作最能抓出恒耀過往真實缺失？',
+    options: [
+      { text: '僅核對報表最底部的 Excel 加總公式是否正確即可', correct: false },
+      { text: '逆查盤元明細確認未混入「棒鋼採購單」或「線材半成品」，並篩選鎢鋼模具驗收報表是否暗藏「重量 = 0 kg」之漏建檔品項', correct: true },
+      { text: '直接要求供應商口頭電話報價與報重，作為活動數據佐證', correct: false },
+      { text: '將盤元與棒鋼合併為同一列，統一套用較低的排放係數', correct: false }
+    ],
+    explain: '恒耀工業 2026 盤元混入 4 筆棒鋼（54,049.75→53,994 噸）；恒耀國際 2024 盤元混入半成品；恒耀國際 2026 鎢鋼模具 ERP 有品項重量為 0 kg（24.25→25.67 噸）。'
+  },
+  {
+    id: 8,
+    tag: '類別四計算方法',
+    q: '【恒耀國際實務案】廠區進貨多種不同規格與重量的木棧板（類別 4.1），承辦人以「單一平均重量 × 總片數」算得 663.32 噸。TÜV 查證員要求應如何修正？',
+    options: [
+      { text: '單一平均值法完全沒問題，無需修正', correct: false },
+      { text: '改以採購金額（新台幣）乘以金融排放係數估算', correct: false },
+      { text: '應採用「各規格個別重量加權計算」，修正總重量為 693.17 公噸', correct: true },
+      { text: '木棧板屬可重複使用包材，依規定免計入類別 4', correct: false }
+    ],
+    explain: '恒耀國際 2026 TÜV 發現報告 #4（計算方法）：木棧板有多種規格，不得以單一平均值估算，須採各別重量加權計算（663.3233→693.1671 噸）。'
+  },
+  {
+    id: 9,
+    tag: '查證手法與趨勢分析',
+    q: '【恒耀工業實務案】進行年度對比分析時，發現類別 3「下游運輸」較去年暴增 9 倍（+837%），且委外加工 TKM 與前一年落差甚大。內稽員應運用何種手法查證？',
+    options: [
+      { text: '直接認定是業績成長所致，在查驗表勾選「符合」', correct: false },
+      { text: '啟動高風險重點查核：釐清邊界與公式、逆查抽核出口報單（Export Declarations）與提單（B/L）重量，並重新計算延噸公里（TKM = 噸 × 公里）', correct: true },
+      { text: '為避免外部查證員起疑，手動將今年數據調降至與去年相同', correct: false },
+      { text: '改採口頭訪談業務主管，只要對方表示合理即無需書面佐證', correct: false }
+    ],
+    explain: '恒耀工業 2025 內稽初版下游運輸曾異常暴增 9 倍，透過比對 B/L、出口報單與 TKM 重算成功抓出誤差並修正至 5,525.06 tCO₂e；2026 亦查出委外加工 TKM 誤植近 20 萬 TKM。'
+  },
+  {
+    id: 10,
+    tag: '內稽程序與利益迴避',
+    q: '【內稽管理程序 GM81 / GHG-P02】關於恒耀集團年度內部查證的執行紀律，下列何者「完全正確」？',
+    options: [
+      { text: '為求效率，總務部同仁最熟悉公務車與電費單，應優先指派總務部查核總務部', correct: false },
+      { text: '即使部分單位的活動數據與佐證還沒產出，也可照常在 1 月先完成內稽並開立 0 缺失報告', correct: false },
+      { text: '查證員嚴守「利益迴避」不得查核自己單位；須確認數據與佐證產出後查證；發現缺失開立 GM81C／GHG-P02-C 矯正單，並於「一週內」完成矯正', correct: true },
+      { text: '內部查證不需留存查驗表與簽名，只要口頭通知推動小組修改 Excel 即可', correct: false }
+    ],
+    explain: '依據 GM81／GHG-P02 管理程序與 2024 程序觀察事項：嚴守利益迴避、盤查數據完整後再內稽、開立 GM81C/GHG-P02-C 並於一週內完成矯正結案。'
+  }
+];
+
+/* ============================================================================
+ * 5. GLOBAL STATE
+ * ============================================================================ */
+let currentSlide = 0;
+const totalSlides = 7;
+const puzzleFound = { p1: new Set(), p2: new Set(), p3: new Set(), p4: new Set() };
+let assignCompany = 'boltun';
+
+// Timer
+let timerSec = 300;
+let timerInterval = null;
+
+// Group scores
+let groupScores = loadJson(STORAGE_KEY_SCORES, [0, 0, 0, 0, 0, 0]);
+
+// Exam session
+let currentUser = null;
+let shuffledQuestions = [];
+let examStartTime = null;
+let examTickInterval = null;
+let lastSubmissionPayload = null;
+
+/* ============================================================================
+ * 6. NAVIGATION & UTILITIES
+ * ============================================================================ */
+function loadJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch { return fallback; }
+}
+
+function goSlide(idx) {
+  if (idx < 0 || idx >= totalSlides) return;
+  currentSlide = idx;
+  document.querySelectorAll('.slide').forEach((el, i) => el.classList.toggle('active', i === idx));
+  document.querySelectorAll('.step-tab').forEach((el, i) => el.classList.toggle('active', i === idx));
+  document.getElementById('prevSlideBtn').disabled = (idx === 0);
+  document.getElementById('prevSlideBtn').style.opacity = (idx === 0) ? '0.45' : '1';
+  const nextBtn = document.getElementById('nextSlideBtn');
+  if (idx === totalSlides - 1) {
+    nextBtn.textContent = '回到任務簡報 ↺';
+    nextBtn.onclick = () => goSlide(0);
+  } else {
+    nextBtn.textContent = '下一單元 →';
+    nextBtn.onclick = () => stepSlide(1);
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function stepSlide(delta) {
+  goSlide(currentSlide + delta);
+}
+
+document.addEventListener('keydown', (e) => {
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  if (['input', 'textarea', 'select'].includes(tag)) return;
+  if (document.getElementById('adminModal').classList.contains('open')) {
+    if (e.key === 'Escape') closeAdminModal();
+    return;
+  }
+  if (e.key === 'ArrowRight') stepSlide(1);
+  if (e.key === 'ArrowLeft') stepSlide(-1);
+});
+
+/* Timer Controls */
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function renderTimer() {
+  const el = document.getElementById('timerDisplay');
+  el.textContent = formatMMSS(timerSec);
+  el.classList.toggle('urgent', timerSec <= 30 && timerSec > 0);
+}
+
+function setTimer(seconds) {
+  stopTimer();
+  timerSec = seconds;
+  renderTimer();
+}
+
+function stopTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  document.getElementById('timerToggleBtn').textContent = '開始';
+}
+
+function toggleTimer() {
+  if (timerInterval) {
+    stopTimer();
+  } else {
+    if (timerSec <= 0) timerSec = 300;
+    document.getElementById('timerToggleBtn').textContent = '暫停';
+    timerInterval = setInterval(() => {
+      if (timerSec > 0) {
+        timerSec--;
+        renderTimer();
+      } else {
+        stopTimer();
+        document.getElementById('timerDisplay').textContent = '時間到';
+      }
+    }, 1000);
+  }
+}
+
+/* Group Scoreboard */
+function toggleScoreboard() {
+  const bar = document.getElementById('scoreboardBar');
+  const btn = document.getElementById('scoreboardToggle');
+  bar.classList.toggle('open');
+  btn.classList.toggle('active', bar.classList.contains('open'));
+}
+
+function renderScoreboard() {
+  const wrap = document.getElementById('scoreboardInner');
+  wrap.innerHTML = groupScores.map((sc, i) => `
+    <div class="score-chip">
+      <strong>第 ${i + 1} 組</strong>
+      <button class="score-btn" onclick="addGroupScore(${i}, -10)" title="-10">−</button>
+      <span class="score-val">${sc}</span>
+      <button class="score-btn" onclick="addGroupScore(${i}, 10)" title="+10">+</button>
+    </div>
+  `).join('') + `<button class="btn btn-outline btn-sm" style="margin-left:auto;flex-shrink:0;" onclick="resetGroupScores()">歸零</button>`;
+}
+
+function addGroupScore(idx, delta) {
+  groupScores[idx] = Math.max(0, (groupScores[idx] || 0) + delta);
+  localStorage.setItem(STORAGE_KEY_SCORES, JSON.stringify(groupScores));
+  renderScoreboard();
+}
+
+function resetGroupScores() {
+  groupScores = [0, 0, 0, 0, 0, 0];
+  localStorage.setItem(STORAGE_KEY_SCORES, JSON.stringify(groupScores));
+  renderScoreboard();
+}
+
+/* ============================================================================
+ * 7. INTERACTIVE PUZZLE RENDERER
+ * ============================================================================ */
+function renderPuzzle(pid) {
+  const cfg = PUZZLES[pid];
+  const foundSet = puzzleFound[pid];
+
+  if (cfg.type === 'table') {
+    const tbody = document.querySelector(`#table-${pid} tbody`);
+    tbody.innerHTML = cfg.items.map(item => {
+      const clicked = foundSet.has(item.id);
+      const rowCls = clicked ? (item.isBug ? 'found-bug' : 'found-ok') : '';
+      const stamp = clicked
+        ? (item.isBug ? '<span class="clue-stamp stamp-bug">🔍 缺失</span>' : '<span class="clue-stamp stamp-ok">✔ 合規</span>')
+        : '<span class="clue-stamp stamp-pending">點擊查核</span>';
+      return `
+        <tr class="clue-row ${rowCls}" onclick="inspectClue('${pid}', '${item.id}')">
+          <td><strong>${item.col1}</strong></td>
+          <td>${item.col2}</td>
+          <td style="text-align:center;">${stamp}</td>
+        </tr>
+      `;
+    }).join('');
+  } else {
+    const container = document.getElementById(`cards-${pid}`);
+    container.innerHTML = cfg.items.map(item => {
+      const clicked = foundSet.has(item.id);
+      const cls = clicked ? (item.isBug ? 'found-bug' : 'found-ok') : '';
+      const stamp = clicked
+        ? (item.isBug ? '<span class="clue-stamp stamp-bug">🔍 抓到缺失！</span>' : '<span class="clue-stamp stamp-ok">✔ 查核合規</span>')
+        : '<span class="clue-stamp stamp-pending">點擊查核此證據</span>';
+      return `
+        <div class="clue-card ${cls}" onclick="inspectClue('${pid}', '${item.id}')">
+          <div class="clue-header">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="tag ${item.tagClass}">${item.companyTag}</span>
+              <strong style="font-size:14.5px;color:var(--ink-primary);">${item.cardTitle}</strong>
+            </div>
+            ${stamp}
+          </div>
+          <div style="font-size:13.5px;color:var(--ink-secondary);">${item.body}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Update findings panel & progress
+  const foundBugs = cfg.items.filter(it => it.isBug && foundSet.has(it.id));
+  const progEl = document.getElementById(`prog-${pid}`);
+  const badgeEl = document.getElementById(`badge-${pid}`);
+  progEl.textContent = `已找出 ${foundBugs.length} / ${cfg.totalBugs} 處真實缺失`;
+  progEl.classList.toggle('complete', foundBugs.length === cfg.totalBugs);
+  badgeEl.textContent = `${foundBugs.length} / ${cfg.totalBugs}`;
+
+  const panel = document.getElementById(`findings-${pid}`);
+  if (foundBugs.length === 0) {
+    panel.innerHTML = `<div class="finding-empty">請點擊左側可疑項目進行稽核找碴，找出隱藏的 ${cfg.totalBugs} 處真實 TÜV 查證缺失！</div>`;
+  } else {
+    panel.innerHTML = foundBugs.map((b, i) => `
+      <div class="finding-item">
+        <h4>
+          <span>#${i + 1} ${b.title}</span>
+          <span class="tag tag-amber" style="font-size:11px;">${b.source}</span>
+        </h4>
+        <div class="diff-box">
+          <div class="diff-wrong"><strong>原填報缺失：</strong><br />${b.wrong}</div>
+          <div class="diff-right"><strong>TÜV 現場修正：</strong><br />${b.right}</div>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-secondary);"><strong>稽核心法：</strong>${b.principle}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function inspectClue(pid, itemId) {
+  const cfg = PUZZLES[pid];
+  const item = cfg.items.find(x => x.id === itemId);
+  if (!item) return;
+
+  puzzleFound[pid].add(itemId);
+  renderPuzzle(pid);
+
+  const toast = document.getElementById(`toast-${pid}`);
+  if (item.isBug) {
+    toast.className = 'toast-inline show toast-bug';
+    toast.textContent = `🎯 鷹眼命中！「${item.title}」已收錄至右側 TÜV 查證解析面板（記得幫答對小組加 10 分！）。`;
+  } else {
+    toast.className = 'toast-inline show toast-ok';
+    toast.textContent = `✔ 判斷提示：${item.okMsg}`;
+  }
+}
+
+function revealAll(pid) {
+  PUZZLES[pid].items.forEach(it => puzzleFound[pid].add(it.id));
+  renderPuzzle(pid);
+  const toast = document.getElementById(`toast-${pid}`);
+  toast.className = 'toast-inline show toast-ok';
+  toast.textContent = '📢 已揭曉本關全部 4 處真實查證缺失與合規對照項目。';
+}
+
+function resetPuzzle(pid) {
+  puzzleFound[pid].clear();
+  renderPuzzle(pid);
+  const toast = document.getElementById(`toast-${pid}`);
+  toast.className = 'toast-inline';
+  toast.textContent = '';
+}
+
+/* ============================================================================
+ * 8. AUDIT ASSIGNMENTS TABLE
+ * ============================================================================ */
+function switchAssignCompany(company) {
+  assignCompany = company;
+  document.getElementById('assignTabBoltun').classList.toggle('active', company === 'boltun');
+  document.getElementById('assignTabQst').classList.toggle('active', company === 'qst');
+  populateDeptFilter();
+  renderAssignments();
+}
+
+function populateDeptFilter() {
+  const rows = ASSIGNMENTS[assignCompany].rows;
+  const depts = new Set();
+  rows.forEach(r => {
+    r.auditor.split('／').forEach(d => depts.add(d.trim()));
+    r.auditee.split('／').forEach(d => depts.add(d.trim()));
+  });
+  const sel = document.getElementById('assignDeptFilter');
+  sel.innerHTML = '<option value="">顯示全部參與部門</option>' +
+    Array.from(depts).sort().map(d => `<option value="${d}">${d}</option>`).join('');
+}
+
+function renderAssignments() {
+  const data = ASSIGNMENTS[assignCompany];
+  document.getElementById('assignMetaNote').textContent = data.meta;
+  const dept = document.getElementById('assignDeptFilter').value;
+  const kw = document.getElementById('assignSearch').value.trim().toLowerCase();
+
+  const filtered = data.rows.filter(r => {
+    const matchDept = !dept || r.auditor.includes(dept) || r.auditee.includes(dept);
+    const matchKw = !kw || `${r.id} ${r.auditor} ${r.auditee} ${r.items} ${r.risk}`.toLowerCase().includes(kw);
+    return matchDept && matchKw;
+  });
+
+  const tbody = document.getElementById('assignTableBody');
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ink-muted);padding:24px;">查無符合條件的分組紀錄。</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(r => `
+    <tr>
+      <td class="mono" style="font-weight:700;color:var(--accent-navy);">${r.id}</td>
+      <td><span class="tag tag-navy">${r.auditor}</span></td>
+      <td><strong>${r.auditee}</strong></td>
+      <td>${r.items}</td>
+      <td style="font-size:12.5px;color:#7D1D16;background:#FFF9F8;">${r.risk}</td>
+    </tr>
+  `).join('');
+}
+
+/* ============================================================================
+ * 9. ONLINE EXAM (LOGIN, SHUFFLE, SCORE, RETAKE, GOOGLE SHEETS SYNC)
+ * ============================================================================ */
+function getGasUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const fromQuery = params.get('gas');
+  if (fromQuery && fromQuery.startsWith('https://script.google.com/')) {
+    localStorage.setItem(STORAGE_KEY_GAS, fromQuery.trim());
+    return fromQuery.trim();
+  }
+  return (localStorage.getItem(STORAGE_KEY_GAS) || DEFAULT_GAS_URL || '').trim();
+}
+
+function updateSyncHeaderBadge() {
+  const badge = document.getElementById('examSyncBadge');
+  const url = getGasUrl();
+  if (url) {
+    badge.className = 'sync-pill sync-ok';
+    badge.textContent = '☁️ 已連結 Google 試算表寫入 API';
+  } else {
+    badge.className = 'sync-pill sync-warn';
+    badge.textContent = '💾 本機備援模式（點右上「試算表設定」啟用雲端寫入）';
+  }
+}
+
+function getLocalRecords() {
+  return loadJson(STORAGE_KEY_RECORDS, []);
+}
+
+function saveLocalRecord(rec) {
+  const list = getLocalRecords();
+  list.unshift(rec);
+  localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(list));
+  renderLocalRecordsTable();
+}
+
+function getEmpLocalStats(empId) {
+  const id = empId.trim().toUpperCase();
+  const mine = getLocalRecords().filter(r => String(r.empId).toUpperCase() === id);
+  if (mine.length === 0) return { attempts: 0, best: null };
+  const best = Math.max(...mine.map(r => Number(r.score || 0)));
+  return { attempts: mine.length, best };
+}
+
+let empLookupTimer = null;
+function previewEmpHistory() {
+  const empId = document.getElementById('loginEmpId').value.trim().toUpperCase();
+  const box = document.getElementById('empHistoryHint');
+  if (!empId) { box.style.display = 'none'; return; }
+
+  const st = getEmpLocalStats(empId);
+  if (st.attempts > 0) {
+    box.style.display = 'block';
+    const passText = st.best >= PASS_THRESHOLD ? '（已達 70 分及格門檻，仍可重考刷新高分）' : '（尚未達 70 分，請繼續重考）';
+    box.innerHTML = `工號 <strong class="mono">${empId}</strong> 本裝置已有 <strong>${st.attempts}</strong> 次作答紀錄，最高分 <strong class="mono">${st.best} 分</strong> ${passText}`;
+  } else {
+    box.style.display = 'none';
+  }
+
+  const gasUrl = getGasUrl();
+  if (gasUrl && empId.length >= 3) {
+    if (empLookupTimer) clearTimeout(empLookupTimer);
+    empLookupTimer = setTimeout(async () => {
+      try {
+        const sep = gasUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${gasUrl}${sep}action=history&empId=${encodeURIComponent(empId)}`);
+        const json = await res.json();
+        if (json && json.ok && json.attempts > 0) {
+          box.style.display = 'block';
+          const passText = json.passed ? '（☁️ 雲端已達 70 分及格門檻，仍可重考刷新高分）' : '（☁️ 尚未達 70 分，請再次重考）';
+          box.innerHTML = `☁️ 雲端紀錄：工號 <strong class="mono">${empId}</strong> 已作答 <strong>${json.attempts}</strong> 次，最高分 <strong class="mono">${json.bestScore} 分</strong> ${passText}`;
+        }
+      } catch { /* silent fallback to local stats */ }
+    }, 450);
+  }
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startExam(e) {
+  if (e) e.preventDefault();
+  const company = document.getElementById('loginCompany').value;
+  const department = document.getElementById('loginDept').value;
+  const empId = document.getElementById('loginEmpId').value.trim().toUpperCase();
+  const empName = document.getElementById('loginName').value.trim();
+
+  if (!department || !empId) {
+    alert('請完整選擇部門並填寫員工編號！');
+    return;
+  }
+
+  const st = getEmpLocalStats(empId);
+  currentUser = {
+    company,
+    department,
+    empId,
+    empName: empName || '未填寫',
+    attemptNo: st.attempts + 1
+  };
+  launchQuizAttempt();
+}
+
+function launchQuizAttempt() {
+  shuffledQuestions = EXAM_BANK.map(q => ({
+    ...q,
+    shuffledOptions: shuffleArray(q.options)
+  }));
+
+  document.getElementById('examLoginView').style.display = 'none';
+  document.getElementById('examResultView').style.display = 'none';
+  document.getElementById('examQuizView').style.display = 'block';
+  document.getElementById('quizValidationMsg').textContent = '';
+
+  document.getElementById('activeUserLabel').textContent =
+    `${currentUser.company.replace('股份有限公司','')} ｜ ${currentUser.department} ｜ ${currentUser.empId}（${currentUser.empName}）`;
+  document.getElementById('activeAttemptBadge').textContent = `第 ${currentUser.attemptNo} 次作答`;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const container = document.getElementById('quizQuestionsContainer');
+  container.innerHTML = shuffledQuestions.map((q, qi) => `
+    <div class="question-card" id="qcard-${q.id}">
+      <div class="q-title">
+        <span class="q-num">Q${qi + 1}</span>
+        <span>${q.q} <span class="tag tag-amber" style="margin-left:6px;font-size:11px;">${q.tag}</span></span>
+      </div>
+      <div class="opt-list">
+        ${q.shuffledOptions.map((opt, oi) => `
+          <label class="opt-label" id="opt-${q.id}-${oi}">
+            <input type="radio" name="q_${q.id}" value="${oi}" onchange="onSelectOption(${q.id}, ${oi})" />
+            <span><strong>${letters[oi]}.</strong> ${opt.text}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  examStartTime = Date.now();
+  if (examTickInterval) clearInterval(examTickInterval);
+  document.getElementById('examElapsed').textContent = '00:00';
+  document.getElementById('answeredProgress').textContent = '0 / 10';
+  examTickInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+    document.getElementById('examElapsed').textContent = formatMMSS(elapsed);
+  }, 1000);
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function onSelectOption(qid, oi) {
+  const card = document.getElementById(`qcard-${qid}`);
+  card.classList.remove('unanswered-alert');
+  card.querySelectorAll('.opt-label').forEach((lbl, idx) => lbl.classList.toggle('selected', idx === oi));
+  const answered = shuffledQuestions.filter(q => document.querySelector(`input[name="q_${q.id}"]:checked`)).length;
+  document.getElementById('answeredProgress').textContent = `${answered} / ${shuffledQuestions.length}`;
+}
+
+async function submitExam(e) {
+  e.preventDefault();
+  const missing = [];
+  const answers = [];
+
+  shuffledQuestions.forEach((q, idx) => {
+    const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+    if (!checked) {
+      missing.push(idx + 1);
+      document.getElementById(`qcard-${q.id}`).classList.add('unanswered-alert');
+    } else {
+      const optIdx = Number(checked.value);
+      const chosen = q.shuffledOptions[optIdx];
+      answers.push({ q, chosen, isCorrect: chosen.correct, qOrder: idx + 1 });
+    }
+  });
+
+  if (missing.length > 0) {
+    document.getElementById('quizValidationMsg').textContent = `尚有第 ${missing.join('、')} 題未作答，請完成後再交卷！`;
+    const firstMissingQ = shuffledQuestions[missing[0] - 1];
+    document.getElementById(`qcard-${firstMissingQ.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  if (examTickInterval) { clearInterval(examTickInterval); examTickInterval = null; }
+  const durationSec = Math.max(1, Math.floor((Date.now() - examStartTime) / 1000));
+  const correctCount = answers.filter(a => a.isCorrect).length;
+  const score = correctCount * 10;
+  const passed = score >= PASS_THRESHOLD;
+  const wrongList = answers.filter(a => !a.isCorrect).map(a => `Q${a.qOrder}`).join(', ') || '無';
+  const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+
+  const payload = {
+    timestamp: nowStr,
+    company: currentUser.company,
+    department: currentUser.department,
+    empId: currentUser.empId,
+    empName: currentUser.empName,
+    attemptNo: currentUser.attemptNo,
+    score,
+    passStatus: passed ? '及格' : '未及格(需重考)',
+    correctCount,
+    totalQuestions: shuffledQuestions.length,
+    wrongQuestions: wrongList,
+    durationSec,
+    sessionLabel: `${new Date().getFullYear()}年 1/14 ISO14064-1 內稽教育訓練`,
+    synced: false
+  };
+
+  lastSubmissionPayload = payload;
+  renderExamResult(payload, answers);
+
+  // Sync to Google Sheets if GAS URL is configured
+  const syncRes = await postToGoogleSheet(payload);
+  payload.synced = syncRes.ok;
+  if (syncRes.attemptNo) {
+    payload.attemptNo = syncRes.attemptNo;
+    document.getElementById('resultAttemptTag').textContent = `第 ${syncRes.attemptNo} 次作答`;
+  }
+  saveLocalRecord(payload);
+  updateResultSyncUi(syncRes);
+}
+
+async function postToGoogleSheet(payload) {
+  const gasUrl = getGasUrl();
+  if (!gasUrl) {
+    return { ok: false, reason: 'no_url', msg: '已存於本機（尚未設定 GAS 寫入網址）' };
+  }
+  try {
+    // 使用 text/plain 避免觸發瀏覽器 CORS preflight，Google Apps Script 可直接 JSON.parse(e.postData.contents)
+    const resp = await fetch(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    if (resp.ok) {
+      const json = await resp.json().catch(() => ({ ok: true }));
+      if (json.ok) {
+        return { ok: true, attemptNo: json.attemptNo, msg: '✅ 成績已即時寫入 Google 試算表' };
+      }
+      return { ok: false, reason: 'api_err', msg: `寫入失敗：${json.error || '未知錯誤'}` };
+    }
+    return { ok: false, reason: 'http_err', msg: `HTTP ${resp.status}，已備援暫存於本機` };
+  } catch (err) {
+    // Fallback: 部分企業防火牆或瀏覽器環境阻擋讀取回應時，嘗試 no-cors 寫入
+    try {
+      await fetch(gasUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return { ok: true, msg: '✅ 已送出至 Google 試算表（跨網域模式）' };
+    } catch {
+      return { ok: false, reason: 'net_err', msg: '網路連線異常，已暫存於本機（可按重新同步）' };
+    }
+  }
+}
+
+function updateResultSyncUi(syncRes) {
+  const el = document.getElementById('resultSyncStatus');
+  const retryBtn = document.getElementById('retrySyncBtn');
+  if (syncRes.ok) {
+    el.className = 'sync-pill sync-ok';
+    el.textContent = syncRes.msg;
+    retryBtn.style.display = 'none';
+  } else if (syncRes.reason === 'no_url') {
+    el.className = 'sync-pill sync-warn';
+    el.textContent = `💾 ${syncRes.msg}`;
+    retryBtn.style.display = 'none';
+  } else {
+    el.className = 'sync-pill sync-err';
+    el.textContent = `⚠️ ${syncRes.msg}`;
+    retryBtn.style.display = 'inline-flex';
+  }
+}
+
+async function retryLastSync() {
+  if (!lastSubmissionPayload) return;
+  document.getElementById('resultSyncStatus').textContent = '同步中...';
+  const res = await postToGoogleSheet(lastSubmissionPayload);
+  updateResultSyncUi(res);
+}
+
+function renderExamResult(payload, answers) {
+  document.getElementById('examQuizView').style.display = 'none';
+  document.getElementById('examResultView').style.display = 'block';
+
+  const passed = payload.score >= PASS_THRESHOLD;
+  const hero = document.getElementById('resultHero');
+  hero.className = `result-hero ${passed ? 'pass' : 'fail'}`;
+
+  // SVG Ring Gauge
+  const r = 46;
+  const circ = 2 * Math.PI * r;
+  const offset = circ * (1 - payload.score / 100);
+  const strokeCol = passed ? '#0F6E56' : '#B8332A';
+  document.getElementById('scoreRingWrap').innerHTML = `
+    <svg width="116" height="116" viewBox="0 0 116 116" aria-label="測驗分數 ${payload.score} 分">
+      <circle cx="58" cy="58" r="${r}" fill="none" stroke="#E2DFD5" stroke-width="10"></circle>
+      <circle cx="58" cy="58" r="${r}" fill="none" stroke="${strokeCol}" stroke-width="10"
+        stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+        stroke-linecap="round" transform="rotate(-90 58 58)"></circle>
+      <text x="58" y="56" text-anchor="middle" font-size="28" font-weight="800" fill="${strokeCol}" font-family="monospace">${payload.score}</text>
+      <text x="58" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#647789">/ 100 分</text>
+    </svg>
+  `;
+
+  const passTag = document.getElementById('resultPassTag');
+  passTag.className = `tag ${passed ? 'tag-qst' : 'tag-crimson'}`;
+  passTag.textContent = passed ? '✔ 認證通過（≥ 70 分）' : '✕ 未達及格門檻（需 ≥ 70 分）';
+  document.getElementById('resultAttemptTag').textContent = `第 ${payload.attemptNo} 次作答`;
+  document.getElementById('resultSyncStatus').className = 'sync-pill sync-warn';
+  document.getElementById('resultSyncStatus').textContent = '⏳ 正在同步至 Google 試算表...';
+
+  document.getElementById('resultHeadline').textContent = passed
+    ? `恭喜 ${payload.department} ${payload.empId}（${payload.empName}）通過 ISO 14064-1 內稽認證！`
+    : `${payload.department} ${payload.empId}（${payload.empName}）尚未達 70 分及格標準`;
+
+  document.getElementById('resultSubtext').textContent =
+    `本次答對 ${payload.correctCount} / ${payload.totalQuestions} 題，耗時 ${payload.durationSec} 秒（錯題：${payload.wrongQuestions}）。${passed ? '若想挑戰滿分，仍可點擊下方重考按鈕。' : '請詳閱下方錯題解析後，立即點擊「立即重考」再次挑戰！'}`;
+
+  document.getElementById('examReviewList').innerHTML = answers.map(a => {
+    const rightOpt = a.q.options.find(o => o.correct);
+    return `
+      <div class="review-card ${a.isCorrect ? 'is-correct' : 'is-wrong'}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
+          <strong>Q${a.qOrder}. ${a.q.q}</strong>
+          <span class="tag ${a.isCorrect ? 'tag-qst' : 'tag-crimson'}">${a.isCorrect ? '✔ 答對 (+10)' : '✕ 答錯 (0)'}</span>
+        </div>
+        <div style="margin-bottom:4px;">你的作答：<strong style="color:${a.isCorrect ? 'var(--accent-teal)' : 'var(--accent-crimson)'};">${a.chosen.text}</strong></div>
+        ${a.isCorrect ? '' : `<div style="margin-bottom:4px;">正確答案：<strong style="color:var(--accent-teal);">${rightOpt.text}</strong></div>`}
+        <div style="font-size:12.5px;color:var(--ink-secondary);background:var(--bg-canvas);padding:7px 10px;border-radius:5px;margin-top:6px;">
+          <strong>恒耀案例解析：</strong>${a.q.explain}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function retakeExam() {
+  if (!currentUser) { backToLogin(); return; }
+  const st = getEmpLocalStats(currentUser.empId);
+  currentUser.attemptNo = st.attempts + 1;
+  launchQuizAttempt();
+}
+
+function backToLogin() {
+  if (examTickInterval) { clearInterval(examTickInterval); examTickInterval = null; }
+  document.getElementById('examQuizView').style.display = 'none';
+  document.getElementById('examResultView').style.display = 'none';
+  document.getElementById('examLoginView').style.display = 'block';
+  previewEmpHistory();
+}
+
+/* ============================================================================
+ * 10. ADMIN MODAL, GAS SETUP & CSV EXPORT
+ * ============================================================================ */
+function openAdminModal() {
+  document.getElementById('adminModal').classList.add('open');
+  document.getElementById('gasUrlInput').value = getGasUrl();
+  document.getElementById('gasCodeBlock').textContent = GAS_SOURCE_CODE;
+  updateShareLinkField();
+  renderLocalRecordsTable();
+  if (getGasUrl()) loadCloudDashboard();
+}
+
+function closeAdminModal() {
+  document.getElementById('adminModal').classList.remove('open');
+}
+
+function saveGasUrl() {
+  const val = document.getElementById('gasUrlInput').value.trim();
+  if (val && !val.startsWith('https://script.google.com/')) {
+    document.getElementById('gasTestStatus').innerHTML = '<span style="color:var(--accent-crimson);font-weight:700;">網址格式不正確，應以 https://script.google.com/ 開頭。</span>';
+    return;
+  }
+  localStorage.setItem(STORAGE_KEY_GAS, val);
+  updateSyncHeaderBadge();
+  updateShareLinkField();
+  document.getElementById('gasTestStatus').innerHTML = val
+    ? '<span style="color:var(--accent-teal);font-weight:700;">✔ 已儲存 Web App 網址！正在自動連線測試並載入雲端看板...</span>'
+    : '<span style="color:var(--accent-amber);font-weight:700;">已清空網址，切換回本機備援模式。</span>';
+  if (val) {
+    testGasConnection();
+    loadCloudDashboard();
+  }
+}
+
+async function testGasConnection() {
+  const val = document.getElementById('gasUrlInput').value.trim();
+  const statusEl = document.getElementById('gasTestStatus');
+  if (!val) {
+    statusEl.innerHTML = '<span style="color:var(--accent-crimson);">請先貼上 Google Apps Script 網頁應用程式網址。</span>';
+    return;
+  }
+  statusEl.textContent = '連線測試中...';
+  try {
+    const res = await fetch(`${val}${val.includes('?') ? '&' : '?'}action=ping`);
+    const json = await res.json();
+    if (json.ok) {
+      statusEl.innerHTML = `<span style="color:var(--accent-teal);font-weight:700;">✅ 連線成功！${json.message}</span>`;
+    } else {
+      statusEl.innerHTML = `<span style="color:var(--accent-crimson);">⚠️ 回傳異常：${JSON.stringify(json)}</span>`;
+    }
+  } catch (err) {
+    statusEl.innerHTML = '<span style="color:var(--accent-amber);">無法讀取跨網域回應（若部署時已選「所有人可存取」，實測交卷時仍可寫入試算表）。</span>';
+  }
+}
+
+async function loadCloudDashboard() {
+  const gasUrl = getGasUrl();
+  const statusEl = document.getElementById('cloudDashStatus');
+  const kpisEl = document.getElementById('cloudDashKpis');
+  const pendingEl = document.getElementById('cloudPendingRetake');
+  const tableWrap = document.getElementById('cloudDashTableWrap');
+
+  if (!gasUrl) {
+    statusEl.textContent = '尚未設定 Google Apps Script Web App 網址，無法拉取雲端試算表資料。';
+    kpisEl.style.display = 'none';
+    pendingEl.style.display = 'none';
+    tableWrap.style.display = 'none';
+    return;
+  }
+
+  statusEl.textContent = '⏳ 正在從 Google 試算表載入最新測驗成績...';
+  try {
+    const sep = gasUrl.includes('?') ? '&' : '?';
+    const res = await fetch(`${gasUrl}${sep}action=dashboard`);
+    const data = await res.json();
+    if (!data || !data.ok) {
+      statusEl.innerHTML = `<span style="color:var(--accent-crimson);">載入失敗：${(data && data.error) || '回傳格式異常'}</span>`;
+      return;
+    }
+    const s = data.summary;
+    statusEl.innerHTML = `<span style="color:var(--accent-teal);font-weight:700;">✅ 已同步最新雲端資料（更新時間：${new Date().toLocaleTimeString('zh-TW', { hour12: false })}）</span>`;
+    kpisEl.style.display = 'grid';
+    kpisEl.innerHTML = `
+      <div class="stat-box" style="padding:10px 12px;"><div class="stat-label">總交卷人次</div><div class="stat-num" style="font-size:20px;">${s.totalSubmissions}</div></div>
+      <div class="stat-box" style="padding:10px 12px;"><div class="stat-label">不重複應考人數</div><div class="stat-num" style="font-size:20px;">${s.uniqueExaminees}</div></div>
+      <div class="stat-box" style="padding:10px 12px;"><div class="stat-label">已達 70 分人數</div><div class="stat-num" style="font-size:20px;color:var(--accent-teal);">${s.passedExaminees} <span style="font-size:12px;">(${s.passRatePct}%)</span></div></div>
+      <div class="stat-box" style="padding:10px 12px;"><div class="stat-label">待補考人數(&lt;70)</div><div class="stat-num" style="font-size:20px;color:${s.pendingRetakeCount > 0 ? 'var(--accent-crimson)' : 'var(--accent-teal)'};">${s.pendingRetakeCount}</div></div>
+    `;
+
+    if (data.pendingRetake && data.pendingRetake.length > 0) {
+      pendingEl.style.display = 'block';
+      pendingEl.innerHTML = `<strong>⚠️ 尚未達 70 分待重考名單（${data.pendingRetake.length} 位）：</strong><br />` +
+        data.pendingRetake.map(u => `${u.department} ${u.empId}（${u.empName}｜最高 ${u.bestScore} 分・已考 ${u.attempts} 次）`).join('、');
+    } else {
+      pendingEl.style.display = 'none';
+    }
+
+    tableWrap.style.display = 'block';
+    const tbody = document.getElementById('cloudRecordsBody');
+    if (!data.recentRecords || data.recentRecords.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--ink-muted);padding:14px;">Google 試算表目前尚無測驗紀錄。</td></tr>';
+    } else {
+      tbody.innerHTML = data.recentRecords.map(r => `
+        <tr>
+          <td class="mono">${r.timestamp}</td>
+          <td>${String(r.company || '').replace('股份有限公司','')}</td>
+          <td>${r.department}</td>
+          <td class="mono"><strong>${r.empId}</strong></td>
+          <td>${r.empName}</td>
+          <td class="mono">${r.attemptNo}</td>
+          <td class="mono" style="font-weight:800;color:${r.score >= PASS_THRESHOLD ? 'var(--accent-teal)' : 'var(--accent-crimson)'};">${r.score}</td>
+          <td>${r.passStatus}</td>
+          <td class="mono">${r.wrongQuestions}</td>
+        </tr>
+      `).join('');
+    }
+  } catch (err) {
+    statusEl.innerHTML = '<span style="color:var(--accent-amber);">無法讀取雲端看板（請確認 Apps Script 已部署為最新版 Code.gs 且存取權限設為「所有人」）。</span>';
+  }
+}
+
+function updateShareLinkField() {
+  const url = getGasUrl();
+  const base = window.location.origin + window.location.pathname;
+  const out = document.getElementById('shareLinkOutput');
+  if (window.location.protocol === 'file:') {
+    out.value = url ? `https://sls95125-sls.github.io/hengyao-iso14064-audit-training/?gas=${encodeURIComponent(url)}` : 'https://sls95125-sls.github.io/hengyao-iso14064-audit-training/';
+  } else {
+    out.value = url ? `${base}?gas=${encodeURIComponent(url)}` : base;
+  }
+}
+
+function copyShareLink(directExam) {
+  const baseVal = document.getElementById('shareLinkOutput').value;
+  const finalUrl = directExam ? `${baseVal}#exam` : baseVal;
+  navigator.clipboard.writeText(finalUrl).then(() => {
+    const t = document.getElementById('shareCopyToast');
+    t.textContent = directExam ? '✔ 已複製「直達線上認證考試 (#exam)」連結！' : '✔ 已複製完整課程簡報連結！';
+    setTimeout(() => t.textContent = '', 3000);
+  });
+}
+
+function copyGasCode() {
+  navigator.clipboard.writeText(GAS_SOURCE_CODE).then(() => {
+    const el = document.getElementById('copyCodeToast');
+    el.textContent = '✔ 已複製完整 Code.gs！';
+    setTimeout(() => el.textContent = '', 3000);
+  });
+}
+
+function renderLocalRecordsTable() {
+  const list = getLocalRecords();
+  document.getElementById('localRecordCount').textContent = list.length;
+  const tbody = document.getElementById('localRecordsBody');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--ink-muted);padding:16px;">尚無測驗提交紀錄。</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(r => `
+    <tr>
+      <td class="mono">${r.timestamp}</td>
+      <td>${String(r.company || '').replace('股份有限公司','')}</td>
+      <td>${r.department}</td>
+      <td class="mono"><strong>${r.empId}</strong></td>
+      <td>${r.empName}</td>
+      <td class="mono">${r.attemptNo}</td>
+      <td class="mono" style="font-weight:800;color:${r.score >= PASS_THRESHOLD ? 'var(--accent-teal)' : 'var(--accent-crimson)'};">${r.score}</td>
+      <td>${r.passStatus}</td>
+      <td>${r.synced ? '☁️ 已同步' : '💾 本機'}</td>
+    </tr>
+  `).join('');
+}
+
+function exportLocalCsv() {
+  const list = getLocalRecords();
+  if (list.length === 0) { alert('目前尚無可匯出的成績紀錄。'); return; }
+  const headers = ['提交時間','公司別','部門','員工編號','姓名','作答次數','分數','及格狀態','答對題數','錯題編號','作答耗時(秒)','訓練年度/場次'];
+  const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [headers.join(',')].concat(list.map(r => [
+    r.timestamp, r.company, r.department, r.empId, r.empName, r.attemptNo,
+    r.score, r.passStatus, `${r.correctCount} / ${r.totalQuestions}`, r.wrongQuestions,
+    r.durationSec, r.sessionLabel
+  ].map(esc).join(',')));
+
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ISO14064-1_內稽測驗成績_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+function clearLocalRecords() {
+  if (!confirm('確定要清除此瀏覽器的本機暫存紀錄嗎？（不會影響已寫入 Google 試算表的資料）')) return;
+  localStorage.removeItem(STORAGE_KEY_RECORDS);
+  renderLocalRecordsTable();
+  previewEmpHistory();
+}
+
+/* ============================================================================
+ * 11. INIT
+ * ============================================================================ */
+(function init() {
+  renderTimer();
+  renderScoreboard();
+  ['p1', 'p2', 'p3', 'p4'].forEach(renderPuzzle);
+  populateDeptFilter();
+  renderAssignments();
+  updateSyncHeaderBadge();
+  renderLocalRecordsTable();
+  if (window.location.hash === '#exam') {
+    goSlide(6);
+  } else {
+    goSlide(0);
+  }
+})();
+</script>
+</body>
+</html>
